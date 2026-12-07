@@ -31,9 +31,15 @@
   .wo-mid { font-family: var(--font-display); font-weight: 800; font-size: 54px; line-height: 1; text-shadow: 0 0 24px var(--wo1); }
   .wo-sub { font-size: 15px; font-weight: 600; color: #e9efe9; }
   .wo-skip { position: absolute; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; }
-  .wo-card { position: relative; width: 230px; padding: 16px 16px 14px; border-radius: 18px 18px 26px 26px; overflow: hidden;
-    background: linear-gradient(160deg, var(--wo2), var(--wo1) 55%, color-mix(in srgb, var(--wo1) 60%, #000)); color: #10170f;
-    box-shadow: 0 0 40px color-mix(in srgb, var(--wo2) 60%, transparent), 0 12px 30px rgba(0,0,0,.6); animation: wo-flip .9s cubic-bezier(.2, 1.2, .3, 1); }
+  /* Tarjeta metálica: franjas de brillo que se desplazan (wo-metal) y textura fina de metal cepillado. */
+  .wo-card { --m-dark: color-mix(in srgb, var(--wo1) 55%, #000);
+    position: relative; width: 230px; padding: 16px 16px 14px; border-radius: 18px 18px 26px 26px; overflow: hidden; color: #10170f;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, rgba(0,0,0,.05) 1px 3px),
+      linear-gradient(110deg, var(--m-dark) 0%, var(--wo1) 12%, var(--wo2) 26%, #fff 32%, var(--wo2) 38%, var(--wo1) 52%, var(--m-dark) 62%,
+        var(--wo1) 72%, var(--wo2) 84%, #fff 89%, var(--wo2) 94%, var(--wo1) 100%);
+    background-size: auto, 220% 100%;
+    box-shadow: 0 0 40px color-mix(in srgb, var(--wo2) 60%, transparent), 0 12px 30px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.45);
+    animation: wo-flip .9s cubic-bezier(.2, 1.2, .3, 1), wo-metal 4.5s linear infinite; }
   .wo-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%); transform: translateX(-120%); animation: wo-shine 1.4s .5s ease; }
   .wo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .wo-card-top { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
@@ -123,7 +129,7 @@
   // (WO_AT en index.html), en segundos desde que se abre.
   const INTRO = 2.4, PACK_OPEN = 1.6, PACK_FLASH = 2.15;
   const STEPS = Object.fromEntries(Object.entries({ nation: 0.9, league: 2.0, pos: 3.1, foot: 4.2, transfer: 5.3, rat: 6.9, card: 8.5 }).map(([k, v]) => [k, v + INTRO]));
-  const woTier = rat => rat >= 88 ? "elite" : rat >= 84 ? "oro" : rat >= 78 ? "plata" : "bronce";
+  const woTier = rat => rat >= 75 ? "oro" : rat >= 65 ? "plata" : "bronce";
   const woStars = n => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
   // Una imagen que no cargó (WO_READY) no se pone: se usa el ícono de respaldo.
   const ok = url => !!url && (window.WO_IMGS || {})[url] !== false;
