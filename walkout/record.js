@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 
 // Igual que PHOTO_BASE en index.html.
 const PHOTO_BASE = "https://cdn3.futbin.com/content/fifa27/img/players/";
-const SECONDS = 13.4; // largo del video (el sobre se abre en 2.4 s y la tarjeta aparece en 10.9 s)
+const SECONDS = 14.4; // largo del video (el sobre se abre en 2.4 s y la tarjeta aparece en 10.9 s y se queda 3.5 s)
 const FFMPEG = process.env.FFMPEG || (() => { try { return require("ffmpeg-static"); } catch (e) { return "ffmpeg"; } })();
 const { API, JOB, TOKEN, LOCAL, OUT } = process.env;
 const jobUrl = (extra) => `${API}?job=${encodeURIComponent(JOB)}&token=${encodeURIComponent(TOKEN)}${extra || ""}`;
