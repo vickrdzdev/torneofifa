@@ -173,6 +173,18 @@ async function processDue(summary: string[], sec: Record<string, string>) {
       await sb.from("notifications").update({ result: "vencida" }).eq("id", row.id);
       continue;
     }
+    // Cierre del Mercado: no es un aviso, pide el video de resumen (walkout_recap; ver la función walkout).
+    if (row.kind === "market_recap") {
+      let res = "";
+      try {
+        const p = JSON.parse(row.body || "{}");
+        const { data, error } = await sb.rpc("walkout_recap", { p_season: row.season_id, p_label: p.label, p_since: p.since || null, p_until: p.until });
+        res = error ? "resumen: error " + error.message : "resumen: " + data;
+      } catch (e) { res = "resumen: error " + String(e).slice(0, 80); }
+      await sb.from("notifications").update({ result: res }).eq("id", row.id);
+      summary.push(`${row.key}: ${res}`);
+      continue;
+    }
     // Pruebas: solo salen los avisos encendidos. app_secrets.test_notify_allow (solo existe en pruebas)
     // tiene los inicios de key permitidos separados por coma (p. ej. "sell:,turn:"); vacío = todo apagado.
     if (sec.test_notify_allow !== undefined) {

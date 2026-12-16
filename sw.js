@@ -5,9 +5,9 @@
 // · Lo que nunca cambia (librería con versión fija, catálogo de jugadores con
 //   número de versión, tipografías): se guarda en el celular y se lee de ahí.
 // No toca las llamadas a Supabase (los datos del torneo siempre se piden en vivo).
-const CACHE = "torneofifa-v6";
+const CACHE = "torneofifa-v7";
 const STATIC = "torneofifa-static-v1";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "walkout/wo.js", "walkout/wo.css"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", (e) => {

@@ -1,9 +1,10 @@
-// Graba el video "walkout" de una compra y lo entrega a la función walkout de Supabase,
-// que lo manda al grupo de WhatsApp. Corre en GitHub Actions (.github/workflows/walkout.yml).
+// Graba el video "walkout" de una compra (o el resumen del cierre del Mercado) y lo entrega a la
+// función walkout de Supabase, que lo manda al grupo de WhatsApp. Corre en GitHub Actions
+// (.github/workflows/walkout.yml). La animación es walkout/wo.js (la misma de la app).
 //
 //   API=<url de la función walkout> JOB=<id> TOKEN=<token> node walkout/record.js
 //
-// Para probar sin Supabase: LOCAL=<json con los datos de la compra> OUT=<archivo.mp4> node walkout/record.js
+// Para probar sin Supabase: LOCAL=<json con lo que contestaría la función> OUT=<archivo.mp4> node walkout/record.js
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
@@ -12,7 +13,6 @@ const { chromium } = require("playwright");
 
 // Igual que PHOTO_BASE en index.html.
 const PHOTO_BASE = "https://cdn3.futbin.com/content/fifa27/img/players/";
-const SECONDS = 14.4; // largo del video (el sobre se abre en 2.4 s y la tarjeta aparece en 10.9 s y se queda 3.5 s)
 const FFMPEG = process.env.FFMPEG || (() => { try { return require("ffmpeg-static"); } catch (e) { return "ffmpeg"; } })();
 const { API, JOB, TOKEN, LOCAL, OUT } = process.env;
 const jobUrl = (extra) => `${API}?job=${encodeURIComponent(JOB)}&token=${encodeURIComponent(TOKEN)}${extra || ""}`;
@@ -36,24 +36,32 @@ async function main() {
     return r.json();
   })();
   const mk = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "market.json"), "utf8"));
-  const row = mk.rows.find((r) => r[0] === job.card_id);
-  const c = row ? Object.fromEntries(mk.cols.map((k, i) => [k, row[i]])) : {};
+  const card = (id) => { const row = mk.rows.find((r) => r[0] === id); return row ? Object.fromEntries(mk.cols.map((k, i) => [k, row[i]])) : {}; };
   // Copias en img/futbin/ (tools/futbin_imgs.py); si falta alguna, se usa el ícono de respaldo.
   const DIRS = { nation: "nation", leagueMono: "league", club: "club" };
   const img = (kind, id) => {
     const f = id != null ? path.join(__dirname, "..", "img", "futbin", DIRS[kind], id + ".png") : null;
     return f && fs.existsSync(f) ? "file://" + f : null;
   };
-  const wo = {
-    name: job.card_name, pos: job.pos || c.pos, altPos: c.altPos || "", foot: c.foot, sm: job.sm ?? c.sm, wf: job.wf ?? c.wf,
-    rat: job.rat, pac: c.pac, sho: c.sho, pas: c.pas, dri: c.dri, def: c.def, phy: c.phy,
-    photo: c.photo ? PHOTO_BASE + c.photo : null, price: job.price, buyer: job.buyer,
-    nation: img("nation", c.nation), league: img("leagueMono", c.league), club: img("club", c.club),
-    // Origen: siempre su club real. Destino: el equipo de quien compra.
-    from: { name: "", logo: img("club", c.club) },
-    to: { name: job.buyer_team || job.buyer, logo: job.buyer_logo || null },
-  };
-  console.log("Compra:", wo.buyer, "→", wo.name, wo.rat);
+  // Tarjeta chica (plantilla y resumen).
+  const mini = (p) => { const c = card(p.card_id); return { name: p.card_name, rat: p.rat, pos: p.pos, photo: c.photo ? PHOTO_BASE + c.photo : null }; };
+  let wo;
+  if (job.kind === "recap") {
+    wo = { recap: true, label: job.label, teams: job.teams.map((t) => ({ name: t.name, logo: t.logo || null, buys: t.buys.map(mini), sells: t.sells.map(mini) })) };
+    console.log("Resumen:", wo.label, wo.teams.length, "equipos");
+  } else {
+    const c = card(job.card_id);
+    wo = {
+      name: job.card_name, pos: job.pos || c.pos, altPos: c.altPos || "", sm: job.sm ?? c.sm, wf: job.wf ?? c.wf,
+      rat: job.rat, pac: c.pac, sho: c.sho, pas: c.pas, dri: c.dri, def: c.def, phy: c.phy,
+      photo: c.photo ? PHOTO_BASE + c.photo : null, price: job.price, buyer: job.buyer,
+      nation: img("nation", c.nation), league: img("leagueMono", c.league), club: img("club", c.club),
+      // Destino de la transferencia y plantilla: el equipo de quien compra.
+      to: { name: job.buyer_team || job.buyer, logo: job.buyer_logo || null },
+      squad: (job.squad || []).map(mini), squadMax: job.squad_max || 14,
+    };
+    console.log("Compra:", wo.buyer, "→", wo.name, wo.rat, "· plantilla", wo.squad.length);
+  }
 
   // 2. Graba la animación.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "walkout-"));
@@ -63,6 +71,8 @@ async function main() {
   await page.addInitScript((d) => { window.WO = d; }, wo);
   await page.goto("file://" + path.join(__dirname, "render.html"));
   const loaded = await page.evaluate(() => window.WO_READY);
+  const SECONDS = await page.evaluate(() => window.WO_DURATION);
+  console.log("Duración:", SECONDS, "s");
   console.log("Imágenes:", Object.entries(loaded).map(([u, ok]) => (ok ? "ok " : "FALLÓ ") + u.split("?")[0]).join(" | ") || "ninguna");
   await page.waitForTimeout(300);
   await page.evaluate(() => window.WO_START());

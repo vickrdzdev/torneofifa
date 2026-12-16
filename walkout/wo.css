@@ -1,0 +1,178 @@
+/* Estilos del walkout (animación de compra y resumen del Mercado). Los usan la app (index.html)
+   y la página que graba los videos (walkout/render.html). Ver walkout/wo.js. */
+
+.wo-layer { position: fixed; inset: 0; z-index: 260; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #13261d 0%, #05090a 70%); color: #fff; animation: wo-in .3s ease; }
+/* Niveles por RAT (WalkoutFX.tier): oro 75+, plata 65-74, bronce <65. */
+.wo-oro, .wo-layer { --wo1: #c9893a; --wo2: #f5d27a; }
+.wo-plata { --wo1: #8b98a5; --wo2: #e6edf3; }
+.wo-bronce { --wo1: #8a5a33; --wo2: #d9a774; }
+.wo-beams { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--wo2) 22%, transparent) 0 6deg, transparent 6deg 24deg);
+  animation: wo-spin 14s linear infinite; opacity: .55; mask-image: radial-gradient(circle, #000 0%, transparent 60%); -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 60%); }
+.wo-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; text-align: center; }
+.wo-step { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: wo-pop .55s cubic-bezier(.2, 1.4, .4, 1); }
+.wo-lbl { font-size: 13px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; color: var(--wo2); opacity: .85; }
+.wo-big { font-family: var(--font-display); font-weight: 800; font-size: 96px; line-height: 1; text-shadow: 0 0 30px var(--wo1), 0 0 60px var(--wo1); }
+.wo-mid { font-family: var(--font-display); font-weight: 800; font-size: 54px; line-height: 1; text-shadow: 0 0 24px var(--wo1); }
+.wo-sub { font-size: 15px; font-weight: 600; color: #e9efe9; }
+.wo-skip { position: absolute; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; }
+/* Tarjeta metálica: franjas de brillo que se desplazan (wo-metal) y textura fina de metal cepillado. */
+.wo-card { --m-dark: color-mix(in srgb, var(--wo1) 55%, #000);
+  position: relative; width: 230px; padding: 16px 16px 14px; border-radius: 18px 18px 26px 26px; overflow: hidden; color: #10170f;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, rgba(0,0,0,.05) 1px 3px),
+    linear-gradient(110deg, var(--m-dark) 0%, var(--wo1) 12%, var(--wo2) 26%, #fff 32%, var(--wo2) 38%, var(--wo1) 52%, var(--m-dark) 62%,
+      var(--wo1) 72%, var(--wo2) 84%, #fff 89%, var(--wo2) 94%, var(--wo1) 100%);
+  background-size: auto, 220% 100%;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--wo2) 60%, transparent), 0 12px 30px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.45);
+  animation: wo-flip .9s cubic-bezier(.2, 1.2, .3, 1), wo-metal 4.5s linear infinite; }
+.wo-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%); transform: translateX(-120%); animation: wo-shine 1.4s .5s ease; }
+.wo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wo-card-top { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+.wo-card-rat { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; }
+.wo-card-pos { font-weight: 800; font-size: 15px; }
+.wo-card-ph { width: 110px; height: 110px; margin: 2px 4px 4px 0; border-radius: 50%; overflow: hidden; background: rgba(0,0,0,.18); }
+.wo-card-ph img { width: 100%; height: 100%; object-fit: cover; }
+.wo-card-name { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; padding: 4px 0 8px; border-bottom: 1px solid rgba(0,0,0,.2); }
+.wo-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; padding: 8px 0; }
+.wo-stat { display: flex; gap: 5px; justify-content: center; align-items: baseline; font-size: 12px; font-weight: 700; }
+.wo-stat b { font-family: var(--font-display); font-size: 19px; }
+.wo-card-foot { font-size: 12.5px; font-weight: 700; opacity: .85; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.wo-ok { width: auto; padding: 12px 34px; animation: wo-pop .5s .6s both; }
+.wo-layer [hidden] { display: none !important; }
+.wo-fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wo-stars { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.wo-stars + .wo-stars { margin-top: 14px; }
+.wo-stars b { font-size: 44px; line-height: 1.1; letter-spacing: 4px; color: var(--wo2); text-shadow: 0 0 18px var(--wo1); }
+.wo-img { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 0 16px var(--wo1)); }
+.wo-flag { width: 110px; height: auto; border-radius: 6px; box-shadow: 0 0 28px var(--wo1); }
+.wo-tr { display: flex; align-items: center; gap: 10px; }
+.wo-tr-side { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 112px; }
+.wo-tr-side .wo-img { width: 72px; height: 72px; }
+.wo-tr-ph { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.wo-tr-name { font-size: 14px; font-weight: 700; color: #e9efe9; line-height: 1.2; }
+.wo-tr-arrow { font-family: var(--font-display); font-size: 44px; font-weight: 800; color: var(--wo2); text-shadow: 0 0 18px var(--wo1); animation: wo-slide .8s ease-in-out infinite alternate; }
+.wo-card-icons { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 6px; }
+.wo-card-icons img { width: 26px; height: 26px; object-fit: contain; }
+.wo-card-icons img.wo-ci-flag { width: 28px; height: auto; border-radius: 3px; }
+@keyframes wo-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wo-spin { to { transform: rotate(360deg); } }
+@keyframes wo-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes wo-flip { 0% { opacity: 0; transform: perspective(700px) rotateY(180deg) scale(.5); } 100% { opacity: 1; transform: perspective(700px) rotateY(0) scale(1); } }
+@keyframes wo-shine { to { transform: translateX(120%); } }
+/* Sobre del walkout (estilo sobre de cartas metálico): sube, brilla y se abre (en la app al tocarlo; en el video, solo). */
+.wo-pack-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.wo-pack { --m-dark: color-mix(in srgb, var(--wo1) 50%, #000); --m-mid: var(--wo1); --m-light: var(--wo2);
+  position: relative; width: 180px; height: 270px; cursor: pointer;
+  animation: wo-pack-rise .9s cubic-bezier(.2, 1.1, .3, 1) both, wo-pack-glow 1.4s .9s ease-in-out infinite alternate; }
+.wo-pack-top, .wo-pack-body { position: absolute; left: 0; right: 0; overflow: hidden;
+  background: linear-gradient(100deg, var(--m-dark) 0%, var(--m-light) 14%, #fff 20%, var(--m-light) 26%, var(--m-mid) 40%, var(--m-dark) 52%,
+    var(--m-mid) 62%, var(--m-light) 76%, #fff 82%, var(--m-light) 88%, var(--m-dark) 100%);
+  background-size: 220% 100%; animation: wo-metal 3.2s linear infinite; }
+.wo-pack-top { top: 0; height: 40px; clip-path: polygon(0.00% 7px, 3.12% 0, 6.25% 7px, 9.38% 0, 12.50% 7px, 15.62% 0, 18.75% 7px, 21.88% 0, 25.00% 7px, 28.12% 0, 31.25% 7px, 34.38% 0, 37.50% 7px, 40.62% 0, 43.75% 7px, 46.88% 0, 50.00% 7px, 53.12% 0, 56.25% 7px, 59.38% 0, 62.50% 7px, 65.62% 0, 68.75% 7px, 71.88% 0, 75.00% 7px, 78.12% 0, 81.25% 7px, 84.38% 0, 87.50% 7px, 90.62% 0, 93.75% 7px, 96.88% 0, 100.00% 7px, 100% 100%, 0 100%); z-index: 2; }
+.wo-pack-top::before { content: ""; position: absolute; inset: 7px 0 10px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 2px, rgba(0,0,0,.18) 2px 5px); }
+.wo-pack-top::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 3px; border-bottom: 2px dashed rgba(255,255,255,.75); }
+.wo-pack-body { top: 40px; bottom: 0; clip-path: polygon(0 0, 100% 0, 100.00% calc(100% - 7px), 96.88% 100%, 93.75% calc(100% - 7px), 90.62% 100%, 87.50% calc(100% - 7px), 84.38% 100%, 81.25% calc(100% - 7px), 78.12% 100%, 75.00% calc(100% - 7px), 71.88% 100%, 68.75% calc(100% - 7px), 65.62% 100%, 62.50% calc(100% - 7px), 59.38% 100%, 56.25% calc(100% - 7px), 53.12% 100%, 50.00% calc(100% - 7px), 46.88% 100%, 43.75% calc(100% - 7px), 40.62% 100%, 37.50% calc(100% - 7px), 34.38% 100%, 31.25% calc(100% - 7px), 28.12% 100%, 25.00% calc(100% - 7px), 21.88% 100%, 18.75% calc(100% - 7px), 15.62% 100%, 12.50% calc(100% - 7px), 9.38% 100%, 6.25% calc(100% - 7px), 3.12% 100%, 0.00% calc(100% - 7px)); }
+.wo-pack-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 22px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 2px, rgba(0,0,0,.18) 2px 5px); }
+.wo-pack-holo { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55; pointer-events: none;
+  background: linear-gradient(125deg, #ff4fd8, #4fd1ff, #fff36b, #5bff9e, #ff4fd8); background-size: 300% 300%; animation: wo-holo 4s linear infinite; }
+.wo-pack-emblem { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 104px; height: 104px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 50px;
+  background: radial-gradient(circle at 35% 30%, var(--m-light), var(--m-mid) 55%, var(--m-dark));
+  box-shadow: 0 0 0 4px rgba(255,255,255,.55), 0 0 0 7px var(--m-dark), 0 6px 18px rgba(0,0,0,.45), inset 0 2px 8px rgba(255,255,255,.6); }
+.wo-pack-name { position: absolute; left: 0; right: 0; top: 70%; text-align: center; line-height: 1;
+  font-family: var(--font-display); font-weight: 800; font-size: 25px; letter-spacing: .1em; color: #fff; white-space: nowrap;
+  text-shadow: 0 1px 0 var(--m-dark), 0 2px 0 var(--m-dark), 0 3px 6px rgba(0,0,0,.5); }
+.wo-pack-name small { display: block; margin-top: 4px; font-size: 13px; letter-spacing: .3em; opacity: .9; }
+.wo-pack-spark { position: absolute; color: #fff; font-size: 18px; text-shadow: 0 0 8px var(--wo2), 0 0 16px var(--wo2); opacity: 0;
+  animation: wo-twinkle 1.6s ease-in-out infinite; pointer-events: none; }
+.wo-pack-hint { font-size: 15px; font-weight: 700; color: #fff; opacity: 0; animation: wo-in .4s 1s both, wo-blink 1.2s 1.4s ease-in-out infinite; }
+.wo-pack.wo-open { animation: wo-pack-shake .5s ease both; }
+.wo-pack.wo-open .wo-pack-top { animation: wo-flap .45s .3s ease-in forwards; }
+.wo-flash { position: absolute; inset: 0; pointer-events: none; animation: wo-flash .9s ease-out forwards;
+  background: radial-gradient(circle, #fff 0%, color-mix(in srgb, var(--wo2) 70%, transparent) 30%, transparent 65%); }
+@keyframes wo-pack-rise { from { transform: translateY(110vh) scale(.8); } to { transform: none; } }
+@keyframes wo-pack-glow { from { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--wo2) 70%, transparent)); }
+  to { filter: drop-shadow(0 0 26px var(--wo2)) drop-shadow(0 0 50px color-mix(in srgb, var(--wo1) 80%, transparent)); } }
+@keyframes wo-metal { from { background-position: 0% 0; } to { background-position: 220% 0; } }
+@keyframes wo-holo { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+@keyframes wo-twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes wo-pack-shake { 0%, 100% { transform: none; } 20% { transform: rotate(-5deg) scale(1.03); } 40% { transform: rotate(5deg) scale(1.06); }
+  60% { transform: rotate(-4deg) scale(1.08); } 80% { transform: rotate(3deg) scale(1.12); } }
+@keyframes wo-flap { to { transform: translateY(-170px) rotate(-26deg); opacity: 0; } }
+@keyframes wo-flash { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes wo-blink { 50% { opacity: .35; } }
+@keyframes wo-slide { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+/* ---- Rasgar el sobre (app: deslizando el dedo; video: solo) ---- */
+.wo-pack { touch-action: none; user-select: none; -webkit-user-select: none; }
+.wo-pack-top { transform-origin: 100% 100%; transition: transform .08s linear; }
+.wo-tear-line { position: absolute; left: 0; top: 34px; height: 4px; width: 0; z-index: 3; border-radius: 2px;
+  background: #fff; box-shadow: 0 0 10px #fff, 0 0 22px var(--wo2); pointer-events: none; }
+.wo-swipe { display: flex; align-items: center; gap: 8px; }
+.wo-swipe-hand { display: inline-block; font-size: 22px; animation: wo-swipe-hand 1.4s ease-in-out infinite; }
+@keyframes wo-swipe-hand { 0% { transform: translateX(-26px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(26px); opacity: 0; } }
+
+/* ---- Escena de la tarjeta: cámara, inclinación y vuelo a la plantilla ---- */
+.wo-scene { position: relative; width: 320px; height: 560px; }
+.wo-fly { position: absolute; left: 45px; top: 92px; width: 230px; transform-origin: 0 0; z-index: 3; }
+.wo-fly.wo-flying { transition: transform .8s cubic-bezier(.55, 0, .25, 1), opacity .25s .7s; }
+.wo-cam { transform-origin: 50% 50%; }
+.wo-cam.wo-tour { animation: wo-tour 2.6s ease-in-out both; }
+/* Recorrido: RAT y posición → foto → estadísticas → tarjeta completa. */
+@keyframes wo-tour {
+  0% { transform: none; }
+  16% { transform: scale(2.1) translate(78px, 108px); }
+  34% { transform: scale(2.1) translate(72px, 104px); }
+  50% { transform: scale(1.9) translate(-42px, 92px); }
+  64% { transform: scale(1.9) translate(-40px, 88px); }
+  80% { transform: scale(1.8) translate(0, -62px); }
+  90% { transform: scale(1.8) translate(0, -58px); }
+  100% { transform: none; }
+}
+.wo-tilt { --rx: 0deg; --ry: 0deg; transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .15s ease-out; }
+.wo-tilt.wo-sway { animation: wo-sway 2.2s ease-in-out infinite alternate; }
+@keyframes wo-sway { from { transform: perspective(800px) rotateY(-9deg) rotateX(3deg); } to { transform: perspective(800px) rotateY(9deg) rotateX(-3deg); } }
+/* Brillo holográfico que sigue la inclinación. */
+.wo-card-holo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .5; z-index: 1;
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.85), transparent 45%),
+    linear-gradient(125deg, #ff4fd822, #4fd1ff44, #fff36b44, #5bff9e33); }
+.wo-card > *:not(.wo-card-holo) { position: relative; z-index: 2; }
+
+/* ---- Plantilla del comprador ---- */
+.wo-squad { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; transition: opacity .45s ease; }
+.wo-squad.wo-on { opacity: 1; }
+.wo-squad-head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.wo-squad-head img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 10px var(--wo1)); }
+.wo-squad-team { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1; }
+.wo-squad-count { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--wo2); }
+.wo-squad-count b { display: inline-block; font-family: var(--font-display); font-size: 20px; letter-spacing: 0; color: #fff; }
+.wo-squad-count b.wo-bump { animation: wo-bump .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes wo-bump { 0% { transform: scale(1); } 40% { transform: scale(1.7); color: var(--wo2); } 100% { transform: scale(1); } }
+.wo-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; }
+.wo-slot { width: 66px; height: 90px; border-radius: 9px; border: 1.5px dashed rgba(255,255,255,.22); }
+.wo-mini { --m-dark: color-mix(in srgb, var(--wo1) 55%, #000); position: relative; width: 66px; height: 90px; border-radius: 9px; overflow: hidden;
+  color: #10170f; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45);
+  background: linear-gradient(115deg, var(--m-dark) 0%, var(--wo1) 18%, var(--wo2) 38%, #fff 46%, var(--wo2) 54%, var(--wo1) 76%, var(--m-dark) 100%); }
+.wo-mini-rat { position: absolute; left: 5px; top: 3px; font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1; }
+.wo-mini-pos { position: absolute; left: 5px; top: 20px; font-size: 8.5px; font-weight: 800; }
+.wo-mini-ph { position: absolute; right: 4px; top: 6px; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: rgba(0,0,0,.18); }
+.wo-mini-ph img { width: 100%; height: 100%; object-fit: cover; }
+.wo-mini-name { position: absolute; left: 3px; right: 3px; bottom: 6px; font-family: var(--font-display); font-weight: 800; font-size: 11px; line-height: 1.05;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-mini.wo-new { animation: wo-mini-new 1.2s ease-out both; z-index: 2; }
+@keyframes wo-mini-new { 0% { box-shadow: 0 0 0 0 #fff, 0 0 30px 10px var(--wo2); transform: scale(1.25); } 100% { box-shadow: 0 2px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45); transform: none; } }
+.wo-mini.wo-sold::after { content: "VENDIDO"; position: absolute; left: -6px; right: -6px; top: 36px; transform: rotate(-18deg);
+  background: #e5573d; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .12em; padding: 2px 0; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.wo-mini.wo-sold { filter: grayscale(.55) brightness(.85); }
+.wo-scene .wo-ok { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+
+/* ---- Resumen del cierre del Mercado (solo video) ---- */
+.wo-recap { position: relative; width: 320px; height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.wo-recap-title { font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: .95; text-shadow: 0 0 26px var(--wo1); animation: wo-pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.wo-recap-sub { font-size: 15px; font-weight: 700; color: var(--wo2); letter-spacing: .2em; text-transform: uppercase; animation: wo-in .5s .3s both; }
+.wo-recap-team { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: wo-slide-in .5s cubic-bezier(.2, 1.1, .3, 1) both; }
+@keyframes wo-slide-in { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+.wo-recap-lbl { font-size: 11px; font-weight: 800; letter-spacing: .25em; color: var(--wo2); margin-top: 4px; }
+.wo-recap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 250px; zoom: 1.22; }
+.wo-recap-row .wo-mini { animation: wo-deal .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes wo-deal { from { opacity: 0; transform: translateY(40px) rotate(-12deg) scale(.6); } to { opacity: 1; transform: none; } }
