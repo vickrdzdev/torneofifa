@@ -173,6 +173,8 @@
 .wo-recap-team { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: wo-slide-in .5s cubic-bezier(.2, 1.1, .3, 1) both; }
 @keyframes wo-slide-in { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
 .wo-recap-lbl { font-size: 11px; font-weight: 800; letter-spacing: .25em; color: var(--wo2); margin-top: 4px; }
-.wo-recap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 250px; zoom: 1.22; }
+.wo-recap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(305px / var(--wo-zoom, 1.22)); zoom: var(--wo-zoom, 1.22); }
+.wo-more { width: 66px; height: 90px; border-radius: 9px; border: 1.5px dashed rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 17px; color: var(--wo2); animation: wo-in .4s 1.2s both; }
 .wo-recap-row .wo-mini { animation: wo-deal .45s cubic-bezier(.2, 1.3, .4, 1) both; }
 @keyframes wo-deal { from { opacity: 0; transform: translateY(40px) rotate(-12deg) scale(.6); } to { opacity: 1; transform: none; } }

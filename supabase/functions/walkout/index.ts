@@ -102,7 +102,11 @@ async function recapInfo(job: Job) {
     teams.push({ owner: pl.name, name: t.team, logo: t.logo, buys, sells });
   }
   const lines = teams.map((t) => "*" + t.owner + "*: " + [t.buys.length ? "➕ " + t.buys.map((b) => b.card_name).join(", ") : "", t.sells.length ? "➖ " + t.sells.map((b) => b.card_name).join(", ") : ""].filter(Boolean).join(" · "));
-  return { label: p.label, teams, title: "📊 Así quedó el Mercado rumbo a la " + p.label, body: lines.join("\n") };
+  // WhatsApp no acepta textos muy largos junto al video: si no cabe la lista, solo los conteos.
+  const counts = teams.map((t) => "*" + t.owner + "*: " + [t.buys.length ? t.buys.length + (t.buys.length === 1 ? " compra" : " compras") : "",
+    t.sells.length ? t.sells.length + (t.sells.length === 1 ? " venta" : " ventas") : ""].filter(Boolean).join(" · "));
+  const body = lines.join("\n").length <= 800 ? lines.join("\n") : counts.join("\n");
+  return { label: p.label, teams, title: "📊 Así quedó el Mercado rumbo a la " + p.label, body };
 }
 
 Deno.serve(async (req) => {

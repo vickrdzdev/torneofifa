@@ -373,8 +373,14 @@
       stage.innerHTML = `<div class="wo-recap"><div class="wo-recap-sub">Cierre del Mercado</div>
         <div class="wo-recap-title">Así quedó<br>rumbo a la ${esc(data.label)}</div></div>`;
       data.teams.forEach((tm, i) => at(R.intro + R.team * i, () => {
-        const row = (list, sold) => list.map((p, j) => mini(p, sold ? "wo-sold" : "").replace('class="wo-mini', `style="animation-delay:${(0.25 + j * 0.12).toFixed(2)}s" class="wo-mini`)).join("");
-        stage.innerHTML = `<div class="wo-recap"><div class="wo-recap-team">
+        // Con muchos movimientos las tarjetas se achican; si aun así no caben, "+N más".
+        const n = tm.buys.length + tm.sells.length, zoom = n <= 6 ? 1.22 : n <= 12 ? 1 : 0.82, cap = n <= 12 ? 12 : 10;
+        const row = (list, sold) => {
+          const shown = list.slice(0, cap), extra = list.length - shown.length, step = Math.min(0.12, 1.4 / Math.max(1, shown.length));
+          return shown.map((p, j) => mini(p, sold ? "wo-sold" : "").replace('class="wo-mini', `style="animation-delay:${(0.25 + j * step).toFixed(2)}s" class="wo-mini`)).join("") +
+            (extra > 0 ? `<div class="wo-more">+${extra} más</div>` : "");
+        };
+        stage.innerHTML = `<div class="wo-recap" style="--wo-zoom:${zoom}"><div class="wo-recap-team">
             <div class="wo-squad-head">${img(tm.logo)}<div class="wo-squad-team">${esc(tm.name)}</div></div>
             ${tm.buys.length ? `<div class="wo-recap-lbl">COMPRAS</div><div class="wo-recap-row">${row(tm.buys, false)}</div>` : ""}
             ${tm.sells.length ? `<div class="wo-recap-lbl">VENTAS</div><div class="wo-recap-row">${row(tm.sells, true)}</div>` : ""}
