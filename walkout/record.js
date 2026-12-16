@@ -43,7 +43,7 @@ async function main() {
     const f = id != null ? path.join(__dirname, "..", "img", "futbin", DIRS[kind], id + ".png") : null;
     return f && fs.existsSync(f) ? "file://" + f : null;
   };
-  // Tarjeta chica (plantilla y resumen).
+  // Tarjeta chica (resumen).
   const mini = (p) => { const c = card(p.card_id); return { name: p.card_name, rat: p.rat, pos: p.pos, photo: c.photo ? PHOTO_BASE + c.photo : null }; };
   let wo;
   if (job.kind === "recap") {
@@ -56,11 +56,10 @@ async function main() {
       rat: job.rat, pac: c.pac, sho: c.sho, pas: c.pas, dri: c.dri, def: c.def, phy: c.phy,
       photo: c.photo ? PHOTO_BASE + c.photo : null, price: job.price, buyer: job.buyer,
       nation: img("nation", c.nation), league: img("leagueMono", c.league), club: img("club", c.club),
-      // Destino de la transferencia y plantilla: el equipo de quien compra.
+      // Destino de la transferencia: el equipo de quien compra.
       to: { name: job.buyer_team || job.buyer, logo: job.buyer_logo || null },
-      squad: (job.squad || []).map(mini), squadMax: job.squad_max || 14,
     };
-    console.log("Compra:", wo.buyer, "→", wo.name, wo.rat, "· plantilla", wo.squad.length);
+    console.log("Compra:", wo.buyer, "→", wo.name, wo.rat);
   }
 
   // 2. Graba la animación.

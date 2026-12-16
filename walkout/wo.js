@@ -1,11 +1,10 @@
 /* Walkout: animación de compra y resumen del cierre del Mercado.
- * La usan la app (index.html, con el dedo: rasgar el sobre, inclinar la tarjeta) y la página que
- * graba los videos de WhatsApp (walkout/render.html, todo automático). Estilos en walkout/wo.css.
+ * La usan la app (index.html: el sobre se abre al tocarlo) y la página que graba los videos de
+ * WhatsApp (walkout/render.html: se abre solo). Estilos en walkout/wo.css.
  *
  *   WalkoutFX.run(layer, data, opts)  → { skip(), stop() }
  *     data (compra): { name, pos, altPos, sm, wf, rat, pac, sho, pas, dri, def, phy, photo, price, buyer,
- *                      nation, league, club (ligas de imágenes), to: { name, logo }, squad: [{ name, rat, pos, photo }], squadMax,
- *                      priceHtml? (la app dibuja la ϝ como SVG) }
+ *                      nation, league, club (ligas de imágenes), to: { name, logo }, priceHtml? (la app dibuja la ϝ como SVG) }
  *     data (resumen): { recap: true, label, teams: [{ name, logo, buys: [...], sells: [...] }] }
  *     opts: { interactive, sound(kind), vibrate(pattern), fwScale, onOpen(), onClose() }
  *   WalkoutFX.duration(data)        → segundos del video
@@ -20,16 +19,15 @@
   const stars = n => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
 
   // ---- Tiempos (segundos) ----
-  // Video: el sobre sube (0–0.9), se rasga solo (1.0–1.9), destello (+0.25) y se abre (+0.5).
-  const INTRO = { tearStart: 1.0, tearEnd: 1.9 };
-  const OPEN_FLASH = 0.25, OPEN_REVEAL = 0.5;
+  // Video: el sobre sube (0–0.9) y en 1.6 se abre solo: se sacude, destello (+0.55) y revelación (+0.8).
+  const PACK_OPEN = 1.6, OPEN_FLASH = 0.55, OPEN_REVEAL = 0.8;
   // Desde que se abre el sobre.
   const T = { nation: 0.9, league: 2.0, pos: 3.1, foot: 4.2, transfer: 5.3, rat: 6.9, card: 8.5 };
-  // Desde que aparece la tarjeta: recorrido de cámara, plantilla, vuelo al lugar, contador y fin del video.
-  const C = { cam: 0.9, squad: 3.7, fly: 4.1, count: 4.9, end: 7.1 };
+  // Desde que aparece la tarjeta: fin del video.
+  const C = { end: 3.5 };
   // Resumen: título, cada equipo y cierre.
   const R = { intro: 2.4, team: 3.4, outro: 2.6 };
-  const openAt = () => INTRO.tearEnd + OPEN_REVEAL;
+  const openAt = () => PACK_OPEN + OPEN_REVEAL;
 
   function duration(data) {
     if (data.recap) return R.intro + R.team * data.teams.length + R.outro;
@@ -42,13 +40,12 @@
       ev.push([R.intro + R.team * data.teams.length, "reveal"]);
       return ev;
     }
-    ev.push([INTRO.tearStart, "tear"], [INTRO.tearEnd, "hit"], [INTRO.tearEnd + OPEN_FLASH, "open"]);
+    ev.push([PACK_OPEN, "hit"], [PACK_OPEN + OPEN_FLASH, "open"]);
     const o = openAt();
     ["nation", "league", "pos", "foot", "transfer"].forEach(k => ev.push([o + T[k], "hit"]));
     ev.push([o + T.rat, "rise"]);
     for (let t = o + T.rat; t < o + T.rat + 1.1; t += 0.04) if (Math.random() < 0.35) ev.push([t, "tick"]);
-    const c = o + T.card;
-    ev.push([c, "reveal"], [c + C.fly, "whoosh"], [c + C.count, "hit"]);
+    ev.push([o + T.card, "reveal"]);
     return ev;
   }
 
@@ -78,9 +75,6 @@
       [523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => tone(a, out, f, t + i * 0.08, 0.9, "triangle", 0.16));
       noise(a, out, t, 0.8, 0.12, 3000, 9000);
     }
-    else if (kind === "tear") noise(a, out, t, 0.9, 0.22, 1500, 4500);           // rasgado del sobre (video)
-    else if (kind === "scratch") noise(a, out, t, 0.09, 0.16, 2200, 3800);      // un tramo del rasgado (con el dedo)
-    else if (kind === "whoosh") noise(a, out, t, 0.55, 0.22, 300, 3000);        // la tarjeta vuela a la plantilla
   }
   // Batucada a 124 bpm (surdo, caja, tamborim y agogó) con silbatazos al arrancar.
   function music(a, out, t0, len) {
@@ -126,7 +120,7 @@
   const side = logo => `<div class="wo-tr-side">${imgOr(logo, "wo-img", `<span class="wo-tr-ph">⚽</span>`)}</div>`;
   const PACK = `<div class="wo-pack"><div class="wo-pack-body"><div class="wo-pack-holo"></div>
       <div class="wo-pack-emblem">⚽</div><div class="wo-pack-name">TORNEO FIFA<small>FC 27</small></div></div>
-    <div class="wo-pack-top"><div class="wo-pack-holo"></div></div><div class="wo-tear-line"></div></div>
+    <div class="wo-pack-top"><div class="wo-pack-holo"></div></div></div>
     ${[[-30, 20, 0], [190, 60, .5], [-24, 190, .9], [196, 220, .3], [80, -30, 1.1], [150, 290, .7]].map(([x, y, d]) =>
       `<span class="wo-pack-spark" style="left:${x}px;top:${y}px;animation-delay:${d}s">✦</span>`).join("")}`;
   function mini(p, extra) {
@@ -136,7 +130,7 @@
   function cardHtml(m) {
     const stats = [["RIT", m.pac], ["TIR", m.sho], ["PAS", m.pas], ["REG", m.dri], ["DEF", m.def], ["FÍS", m.phy]]
       .map(([k, v]) => `<span class="wo-stat"><b>${v == null ? "–" : esc(v)}</b>${k}</span>`).join("");
-    return `<div class="wo-card"><div class="wo-card-holo"></div>
+    return `<div class="wo-card">
         <div class="wo-card-head"><div class="wo-card-top"><span class="wo-card-rat">${esc(m.rat)}</span><span class="wo-card-pos">${esc(m.pos)}</span>
           <span class="wo-card-icons">${img(m.nation, "wo-ci-flag")}${img(m.to && m.to.logo)}</span></div>
         <div class="wo-card-ph">${img(m.photo)}</div></div>
@@ -187,12 +181,6 @@
     raf = requestAnimationFrame(loop);
     return () => { alive = false; cancelAnimationFrame(raf); cv.remove(); };
   }
-  // Posición de un elemento dentro de `root` (offsetLeft/Top: no les afecta el zoom de la grabación).
-  function offsetIn(el, root) {
-    let x = 0, y = 0;
-    for (let e = el; e && e !== root; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
-    return { x, y };
-  }
 
   // ---- Animación ----
   function run(layer, data, opts) {
@@ -212,20 +200,14 @@
     };
     if (data.recap) { runRecap(); return ctl; }
 
-    // 1. Sobre: en la app se rasga deslizando el dedo por la línea; en el video, solo.
-    let opened = false, cardShown = false, squadDone = false;
+    // 1. Sobre: en la app se abre al tocarlo; en el video, solo.
+    let opened = false, cardShown = false;
     sound("rise");
-    stage.innerHTML = `<div class="wo-pack-wrap">${PACK}${opts.interactive ? `<span class="wo-pack-hint wo-swipe"><span class="wo-swipe-hand">👉</span>Desliza para abrir</span>` : ""}</div>`;
-    const pack = stage.querySelector(".wo-pack"), flap = pack.querySelector(".wo-pack-top"), line = pack.querySelector(".wo-tear-line");
-    const tearTo = p => {
-      p = Math.max(0, Math.min(1, p));
-      line.style.width = (p * 100) + "%";
-      flap.style.transform = `translate(${-p * 6}px, ${-p * 10}px) rotate(${-p * 14}deg)`;
-    };
+    stage.innerHTML = `<div class="wo-pack-wrap">${PACK}${opts.interactive ? `<span class="wo-pack-hint">Toca para abrir</span>` : ""}</div>`;
+    const pack = stage.querySelector(".wo-pack");
     function open() {
       if (opened || stopped) return;
       opened = true;
-      tearTo(1); flap.style.transform = ""; line.style.opacity = "0";
       pack.classList.add("wo-open");
       const hint = stage.querySelector(".wo-pack-hint"); if (hint) hint.remove();
       sound("hit"); vibrate(30);
@@ -233,28 +215,8 @@
       at(OPEN_REVEAL, reveal);
       if (opts.onOpen) opts.onOpen();
     }
-    if (opts.interactive) {
-      let x0 = null, last = 0, lastSnd = 0;
-      const w = () => pack.getBoundingClientRect().width || 180;
-      pack.addEventListener("pointerdown", e => { if (opened) return; x0 = e.clientX; last = 0; try { pack.setPointerCapture(e.pointerId); } catch (_) {} });
-      pack.addEventListener("pointermove", e => {
-        if (x0 == null || opened) return;
-        const p = Math.max(last, (e.clientX - x0) / w());   // solo avanza (de izquierda a derecha)
-        if (p > last + 0.02 && Date.now() - lastSnd > 70) { sound("scratch"); lastSnd = Date.now(); }
-        last = p; tearTo(p);
-        if (p >= 0.75) { x0 = null; open(); }
-      });
-      const release = () => { if (x0 == null || opened) return; x0 = null; if (last >= 0.5) open(); else { tearTo(0); last = 0; } };
-      pack.addEventListener("pointerup", release);
-      pack.addEventListener("pointercancel", release);
-    } else {
-      at(INTRO.tearStart, () => {
-        const t0 = performance.now(), dur = (INTRO.tearEnd - INTRO.tearStart) * 1000;
-        const step = () => { if (stopped || opened) return; const k = (performance.now() - t0) / dur; tearTo(k); if (k < 1) requestAnimationFrame(step); };
-        step();
-      });
-      at(INTRO.tearEnd, open);
-    }
+    if (opts.interactive) pack.addEventListener("click", e => { e.stopPropagation(); open(); });
+    else at(PACK_OPEN, open);
 
     // 2. Revelación: nacionalidad, liga, posición, estrellas, transferencia, RAT y tarjeta.
     function reveal() {
@@ -276,88 +238,30 @@
         };
         tick();
       });
-      at(T.card, () => showCard(false));
+      at(T.card, showCard);
     }
 
-    // 3. Tarjeta: recorrido de cámara, inclinación con el dedo y vuelo a la plantilla.
-    let fly, cam, tilt, grid, scene;
-    function showCard(skipped) {
+    // 3. Tarjeta, con fuegos artificiales (en la app, con el botón ¡Listo!).
+    function showCard() {
       if (cardShown || stopped) return;
       cardShown = true; opened = true;
       timers.forEach(clearTimeout); timers.length = 0;
-      const squad = (data.squad || []).slice(0, (data.squadMax || 14) - 1), max = data.squadMax || 14;
-      stage.innerHTML = `<div class="wo-scene">
-          <div class="wo-squad"><div class="wo-squad-head">${img(data.to && data.to.logo)}<div>
-            <div class="wo-squad-team">${esc((data.to && data.to.name) || data.buyer)}</div>
-            <div class="wo-squad-count">PLANTILLA <b>${squad.length}</b>/${max}</div></div></div>
-            <div class="wo-grid">${Array.from({ length: max }, (_, i) => squad[i] ? mini(squad[i]) : `<div class="wo-slot"></div>`).join("")}</div></div>
-          <div class="wo-fly"><div class="wo-cam"><div class="wo-tilt">${cardHtml(data)}</div></div></div>
-        </div>`;
-      scene = stage.querySelector(".wo-scene"); fly = scene.querySelector(".wo-fly"); cam = scene.querySelector(".wo-cam"); tilt = scene.querySelector(".wo-tilt");
-      grid = scene.querySelector(".wo-grid");
+      stage.innerHTML = cardHtml(data);
       sound("reveal"); vibrate([60, 40, 120]);
       if (!fwStop) { try { fwStop = fireworks(layer, opts.fwScale || 1); } catch (e) {} }
-      if (opts.interactive) enableTilt();
-      if (skipped) { at(0.9, toSquad); return; }
-      at(C.cam, () => cam.classList.add("wo-tour"));
-      at(C.cam + 2.6, () => tilt.classList.add("wo-sway"));
-      at(C.squad, () => scene.querySelector(".wo-squad").classList.add("wo-on"));
-      at(C.fly, flyToSlot);
-      at(C.count, countUp);
-      if (opts.onEnd) at(C.end, opts.onEnd);
-    }
-    function enableTilt() {
-      const card = tilt.querySelector(".wo-card");
-      layer.addEventListener("pointermove", e => {
-        if (!tilt || squadDone || fly.classList.contains("wo-flying")) return;
-        const r = card.getBoundingClientRect(); if (!r.width) return;
-        const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-        tilt.classList.remove("wo-sway");
-        tilt.style.setProperty("--ry", (dx * 26).toFixed(1) + "deg");
-        tilt.style.setProperty("--rx", (-dy * 22).toFixed(1) + "deg");
-        card.style.setProperty("--mx", ((dx + 0.5) * 100).toFixed(0) + "%");
-        card.style.setProperty("--my", ((dy + 0.5) * 100).toFixed(0) + "%");
-      });
-    }
-    function toSquad() {
-      scene.querySelector(".wo-squad").classList.add("wo-on");
-      at(0.4, flyToSlot); at(1.2, countUp);
-    }
-    function flyToSlot() {
-      if (!grid) return;
-      const idx = Math.min((data.squad || []).length, (data.squadMax || 14) - 1);
-      const slot = grid.children[idx];
-      cam.classList.remove("wo-tour"); tilt.classList.remove("wo-sway");
-      tilt.style.setProperty("--rx", "0deg"); tilt.style.setProperty("--ry", "0deg");
-      const s = offsetIn(slot, scene), f = offsetIn(fly, scene), k = slot.offsetWidth / fly.offsetWidth;
-      fly.classList.add("wo-flying");
-      fly.style.transform = `translate(${s.x - f.x}px, ${s.y - f.y}px) scale(${k})`;
-      fly.style.opacity = "0";
-      sound("whoosh");
-    }
-    function countUp() {
-      if (!grid || squadDone) return;
-      squadDone = true;
-      const n = (data.squad || []).length, idx = Math.min(n, (data.squadMax || 14) - 1);
-      const tmp = document.createElement("div");
-      tmp.innerHTML = mini(data, "wo-new");
-      grid.children[idx].replaceWith(tmp.firstElementChild);
-      const b = scene.querySelector(".wo-squad-count b");
-      b.textContent = n + 1; b.classList.add("wo-bump");
-      sound("hit"); vibrate(40);
       if (opts.interactive) {
-        layer.querySelector(".wo-skip") && layer.querySelector(".wo-skip").remove();
+        const sk = layer.querySelector(".wo-skip"); if (sk) sk.remove();
         const ok = document.createElement("button");
         ok.type = "button"; ok.className = "btn-primary wo-ok"; ok.textContent = "¡Listo!";
         ok.addEventListener("click", () => opts.onClose && opts.onClose());
-        scene.appendChild(ok);
+        stage.appendChild(ok);
       }
     }
-    // Saltar: antes de la tarjeta, la muestra; ya con la tarjeta, la manda directo a la plantilla.
+    // Saltar: directo a la tarjeta.
     ctl.skip = () => {
-      if (stopped) return;
-      if (!cardShown) { if (opts.onOpen && !opened) opts.onOpen(); showCard(true); return; }
-      if (!squadDone) { timers.forEach(clearTimeout); timers.length = 0; scene.querySelector(".wo-squad").classList.add("wo-on"); fly.style.display = "none"; countUp(); }
+      if (stopped || cardShown) return;
+      if (!opened && opts.onOpen) opts.onOpen();
+      showCard();
     };
     if (opts.interactive) {
       const sk = document.createElement("button");
@@ -394,5 +298,5 @@
     }
   }
 
-  window.WalkoutFX = { run, duration, soundSchedule, sfx, music, tier, INTRO, T, C };
+  window.WalkoutFX = { run, duration, soundSchedule, sfx, music, tier, T, C };
 })();

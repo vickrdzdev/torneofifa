@@ -103,53 +103,10 @@
 @keyframes wo-blink { 50% { opacity: .35; } }
 @keyframes wo-slide { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
 
-/* ---- Rasgar el sobre (app: deslizando el dedo; video: solo) ---- */
-.wo-pack { touch-action: none; user-select: none; -webkit-user-select: none; }
-.wo-pack-top { transform-origin: 100% 100%; transition: transform .08s linear; }
-.wo-tear-line { position: absolute; left: 0; top: 34px; height: 4px; width: 0; z-index: 3; border-radius: 2px;
-  background: #fff; box-shadow: 0 0 10px #fff, 0 0 22px var(--wo2); pointer-events: none; }
-.wo-swipe { display: flex; align-items: center; gap: 8px; }
-.wo-swipe-hand { display: inline-block; font-size: 22px; animation: wo-swipe-hand 1.4s ease-in-out infinite; }
-@keyframes wo-swipe-hand { 0% { transform: translateX(-26px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(26px); opacity: 0; } }
-
-/* ---- Escena de la tarjeta: cámara, inclinación y vuelo a la plantilla ---- */
-.wo-scene { position: relative; width: 320px; height: 560px; }
-.wo-fly { position: absolute; left: 45px; top: 92px; width: 230px; transform-origin: 0 0; z-index: 3; }
-.wo-fly.wo-flying { transition: transform .8s cubic-bezier(.55, 0, .25, 1), opacity .25s .7s; }
-.wo-cam { transform-origin: 50% 50%; }
-.wo-cam.wo-tour { animation: wo-tour 2.6s ease-in-out both; }
-/* Recorrido: RAT y posición → foto → estadísticas → tarjeta completa. */
-@keyframes wo-tour {
-  0% { transform: none; }
-  16% { transform: scale(2.1) translate(78px, 108px); }
-  34% { transform: scale(2.1) translate(72px, 104px); }
-  50% { transform: scale(1.9) translate(-42px, 92px); }
-  64% { transform: scale(1.9) translate(-40px, 88px); }
-  80% { transform: scale(1.8) translate(0, -62px); }
-  90% { transform: scale(1.8) translate(0, -58px); }
-  100% { transform: none; }
-}
-.wo-tilt { --rx: 0deg; --ry: 0deg; transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .15s ease-out; }
-.wo-tilt.wo-sway { animation: wo-sway 2.2s ease-in-out infinite alternate; }
-@keyframes wo-sway { from { transform: perspective(800px) rotateY(-9deg) rotateX(3deg); } to { transform: perspective(800px) rotateY(9deg) rotateX(-3deg); } }
-/* Brillo holográfico que sigue la inclinación. */
-.wo-card-holo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .5; z-index: 1;
-  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.85), transparent 45%),
-    linear-gradient(125deg, #ff4fd822, #4fd1ff44, #fff36b44, #5bff9e33); }
-.wo-card > *:not(.wo-card-holo) { position: relative; z-index: 2; }
-
-/* ---- Plantilla del comprador ---- */
-.wo-squad { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; transition: opacity .45s ease; }
-.wo-squad.wo-on { opacity: 1; }
+/* ---- Tarjetas chicas y encabezado de equipo (resumen del Mercado) ---- */
 .wo-squad-head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .wo-squad-head img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 10px var(--wo1)); }
 .wo-squad-team { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1; }
-.wo-squad-count { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--wo2); }
-.wo-squad-count b { display: inline-block; font-family: var(--font-display); font-size: 20px; letter-spacing: 0; color: #fff; }
-.wo-squad-count b.wo-bump { animation: wo-bump .6s cubic-bezier(.2, 1.6, .4, 1); }
-@keyframes wo-bump { 0% { transform: scale(1); } 40% { transform: scale(1.7); color: var(--wo2); } 100% { transform: scale(1); } }
-.wo-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; }
-.wo-slot { width: 66px; height: 90px; border-radius: 9px; border: 1.5px dashed rgba(255,255,255,.22); }
 .wo-mini { --m-dark: color-mix(in srgb, var(--wo1) 55%, #000); position: relative; width: 66px; height: 90px; border-radius: 9px; overflow: hidden;
   color: #10170f; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45);
   background: linear-gradient(115deg, var(--m-dark) 0%, var(--wo1) 18%, var(--wo2) 38%, #fff 46%, var(--wo2) 54%, var(--wo1) 76%, var(--m-dark) 100%); }
@@ -159,12 +116,9 @@
 .wo-mini-ph img { width: 100%; height: 100%; object-fit: cover; }
 .wo-mini-name { position: absolute; left: 3px; right: 3px; bottom: 6px; font-family: var(--font-display); font-weight: 800; font-size: 11px; line-height: 1.05;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wo-mini.wo-new { animation: wo-mini-new 1.2s ease-out both; z-index: 2; }
-@keyframes wo-mini-new { 0% { box-shadow: 0 0 0 0 #fff, 0 0 30px 10px var(--wo2); transform: scale(1.25); } 100% { box-shadow: 0 2px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45); transform: none; } }
 .wo-mini.wo-sold::after { content: "VENDIDO"; position: absolute; left: -6px; right: -6px; top: 36px; transform: rotate(-18deg);
   background: #e5573d; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .12em; padding: 2px 0; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .wo-mini.wo-sold { filter: grayscale(.55) brightness(.85); }
-.wo-scene .wo-ok { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
 
 /* ---- Resumen del cierre del Mercado (solo video) ---- */
 .wo-recap { position: relative; width: 320px; height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }

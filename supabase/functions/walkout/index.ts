@@ -101,12 +101,8 @@ async function recapInfo(job: Job) {
     const t = await teamOf(pl);
     teams.push({ owner: pl.name, name: t.team, logo: t.logo, buys, sells });
   }
-  const lines = teams.map((t) => "*" + t.owner + "*: " + [t.buys.length ? "➕ " + t.buys.map((b) => b.card_name).join(", ") : "", t.sells.length ? "➖ " + t.sells.map((b) => b.card_name).join(", ") : ""].filter(Boolean).join(" · "));
-  // WhatsApp no acepta textos muy largos junto al video: si no cabe la lista, solo los conteos.
-  const counts = teams.map((t) => "*" + t.owner + "*: " + [t.buys.length ? t.buys.length + (t.buys.length === 1 ? " compra" : " compras") : "",
-    t.sells.length ? t.sells.length + (t.sells.length === 1 ? " venta" : " ventas") : ""].filter(Boolean).join(" · "));
-  const body = lines.join("\n").length <= 800 ? lines.join("\n") : counts.join("\n");
-  return { label: p.label, teams, title: "📊 Así quedó el Mercado rumbo a la " + p.label, body };
+  // El mensaje solo anuncia el video; el detalle de compras y ventas está en el video.
+  return { label: p.label, teams, title: "📊 Esto pasó en el Mercado rumbo a la " + p.label, body: "" };
 }
 
 Deno.serve(async (req) => {
@@ -127,11 +123,8 @@ Deno.serve(async (req) => {
     // Escudo del equipo de quien compra (destino de la transferencia; el origen es su club real).
     const { data: p } = await sb.from("players").select("name, team_name, logo_path").eq("id", info.player_id).maybeSingle();
     const signed = p && p.logo_path ? (await sb.storage.from("logos").createSignedUrl(p.logo_path, 3600)).data : null;
-    // Plantilla del comprador antes de esta compra (en el video la tarjeta vuela al siguiente lugar).
-    const { data: sq } = await sb.from("team_purchases").select("card_id, card_name, pos, rat").eq("player_id", info.player_id).eq("season_id", info.season_id)
-      .is("sold_at", null).neq("id", info.id).lt("created_at", info.created_at).order("created_at");
     return json({ card_id: info.card_id, card_name: info.card_name, pos: info.pos, rat: info.rat, wf: info.wf, sm: info.sm, price: info.price, buyer: info.buyer,
-      buyer_team: p ? (p.team_name || p.name) : null, buyer_logo: signed ? signed.signedUrl : null, squad: sq || [], squad_max: 14 });
+      buyer_team: p ? (p.team_name || p.name) : null, buyer_logo: signed ? signed.signedUrl : null });
   }
   if (req.method !== "POST") return json({ error: "método" }, 405);
 

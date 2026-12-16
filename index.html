@@ -807,7 +807,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-16.1";
+  const APP_BUILD = "2026-12-16.2";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -4658,8 +4658,7 @@
     await loadSeasonData(); render();
   }
   /* ============================== walkout: revelación al comprar ============================== */
-  // Al confirmar una compra: el sobre (se rasga deslizando el dedo), la revelación del jugador, su
-  // tarjeta con recorrido de cámara (se inclina con el dedo) y su vuelo a la plantilla del equipo.
+  // Al confirmar una compra: el sobre (se abre al tocarlo), la revelación del jugador y su tarjeta.
   // La animación está en walkout/wo.js y wo.css (las mismas que graban el video de WhatsApp); aquí
   // solo se arman los datos y el sonido. Se usa desde confirmPurchase (walkoutAudioPrime / walkout).
   let woAudio = null, wo = null;
@@ -4706,16 +4705,12 @@
   const teamLabel = id => { const p = state.players.find(pl => pl.id === id); return (p && p.team_name) || playerName(id); };
   // Datos de la animación (ver el inicio de walkout/wo.js).
   function walkoutData(m, teamId) {
-    const photo = id => { const c = market && market.byId ? market.byId[id] : null; return c && c.photo ? PHOTO_BASE + c.photo : null; };
-    // Plantilla del comprador antes de esta compra (la tarjeta nueva vuela al siguiente lugar).
-    const squad = (state.purchases || []).filter(x => x.player_id === teamId && !x.sold_at && x.card_id !== m.id)
-      .map(x => ({ name: x.card_name, rat: x.rat, pos: x.pos, photo: photo(x.card_id) }));
     return {
       name: m.name, pos: m.pos, altPos: m.altPos, sm: m.sm, wf: m.wf, rat: m.rat,
       pac: m.pac, sho: m.sho, pas: m.pas, dri: m.dri, def: m.def, phy: m.phy,
       photo: m.photo ? PHOTO_BASE + m.photo : null, price: m.price, priceHtml: fcFormatted(m.price), buyer: playerName(teamId),
       nation: marketImg("nation", m.nation), league: marketImg("leagueMono", m.league), club: marketImg("club", m.club),
-      to: { name: teamLabel(teamId), logo: teamLogoUrl(teamId) }, squad, squadMax: SQUAD_SIZE,
+      to: { name: teamLabel(teamId), logo: teamLogoUrl(teamId) },
     };
   }
   // Descarga por adelantado las imágenes (al abrir la compra y al arrancar): cada paso dura ~1 s y,
@@ -4742,14 +4737,14 @@
     if (!m || !window.WalkoutFX) return;
     closeWalkout();
     const data = walkoutData(m, teamId);
-    woPreload([data.photo, data.nation, data.league, data.club, data.to.logo, ...data.squad.map(p => p.photo)]);
+    woPreload([data.photo, data.nation, data.league, data.club, data.to.logo]);
     const layer = document.createElement("div");
     document.body.appendChild(layer);
     wo = { layer, music: null, ctl: null };
     wo.ctl = WalkoutFX.run(layer, data, {
       interactive: true, sound: woSound, fwScale: Math.min(2, window.devicePixelRatio || 1),
       vibrate: p => { if (navigator.vibrate) navigator.vibrate(p); },
-      onOpen: () => { walkoutAudioPrime(); woMusicStart(WalkoutFX.T.card + WalkoutFX.C.end + 1.5); },
+      onOpen: () => { walkoutAudioPrime(); woMusicStart(WalkoutFX.T.card + 2.6); },
       onClose: closeWalkout,
     });
   }

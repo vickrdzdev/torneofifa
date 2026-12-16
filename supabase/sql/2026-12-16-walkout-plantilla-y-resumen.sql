@@ -1,6 +1,7 @@
--- Walkout: la tarjeta vuela a la plantilla del comprador (la función walkout manda la plantilla)
--- y video de resumen al cerrar el Mercado de cada Jornada (compras y ventas del Fast Track, el
--- Draft de la Jornada y el Mercado abierto; nunca el Draft inicial).
+-- Video de resumen al cerrar el Mercado de cada Jornada (compras y ventas del Fast Track, el
+-- Draft de la Jornada y el Mercado abierto; nunca el Draft inicial). El mensaje de WhatsApp solo
+-- dice "Esto pasó en el Mercado rumbo a la Jx"; el detalle va en el video.
+-- (La idea de que la tarjeta volara a la plantilla del comprador se probó y se quitó.)
 --
 -- El resumen lo pide la app con un aviso programado (kind 'market_recap', key cal:<jornada>:recap)
 -- a la hora del cierre; la función notify llama walkout_recap() con la ventana de tiempo
