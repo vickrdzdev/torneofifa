@@ -412,6 +412,77 @@
   .wdl-bar span { display: block; height: 100%; }
   .wdl-bar .w { background: var(--accent); } .wdl-bar .d { background: var(--text-muted); } .wdl-bar .l { background: var(--red); }
   .wdl-txt { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; white-space: nowrap; }
+  /* Momios bajo cada partido por jugar */
+  .odds-box { margin: -2px 0 12px; padding: 8px 10px 10px; border: 1px dashed var(--line); border-radius: 11px; background: var(--bg-2); }
+  .odds-h2h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 7px; }
+  .odds-h2h strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .odds-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .odds-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .odd { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+  .odd .o-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odd .o-val { font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .odd .o-pct { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .odd.fav { border-color: var(--accent); }
+  .odd.fav .o-val { color: var(--accent); }
+  .odds-note { margin-top: 4px; }
+  .form-chips { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .form-chip { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: #fff; }
+  .form-chip.w { background: var(--accent-strong); } .form-chip.d { background: #6b7d74; } .form-chip.l { background: var(--red); }
+  /* Equipos → Historia */
+  .hx-stats .val { font-size: 30px; }
+  .hx-form { font-size: 13px; color: var(--text-muted); margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hx-goals { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .hx-h { font-family: var(--font-display); font-size: 19px; letter-spacing: .02em; margin: 22px 0 10px; }
+  .hx-chart { padding: 10px 8px 4px; }
+  .rank-chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .rank-chart .rc-grid { stroke: var(--line); stroke-width: 1; }
+  .rank-chart .rc-axis { fill: var(--text-muted); font-size: 10.5px; font-family: var(--font-body); }
+  .rank-chart .rc-line { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .rank-chart .rc-dot { fill: var(--series-1); stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+  .rank-chart .rc-hit { fill: transparent; cursor: default; }
+  .rank-chart .rc-pt:hover .rc-dot { r: 6; }
+  .rank-chart .rc-last { fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-body); }
+  .hx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .hx-fact { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 12px; }
+  .hx-fact .ic { grid-row: span 2; font-size: 22px; }
+  .hx-fact .l { font-size: 11.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .hx-fact .v { font-size: 14px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .hx-j { padding: 0; margin-bottom: 8px; overflow: hidden; }
+  .hx-j summary { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; list-style: none; }
+  .hx-j summary::-webkit-details-marker { display: none; }
+  .hx-j summary::after { content: "▾"; color: var(--text-muted); margin-left: 4px; transition: transform .15s; }
+  .hx-j[open] summary::after { transform: rotate(180deg); }
+  .hx-jl { font-family: var(--font-display); font-weight: 800; font-size: 18px; min-width: 34px; }
+  .hx-jmid { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
+  .hx-jr { display: flex; flex-direction: column; align-items: flex-end; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
+  .hx-jr strong { color: var(--text); font-size: 14px; }
+  .hx-after { font-size: 11.5px; }
+  .hx-pen { color: var(--red); }
+  .hx-tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text); white-space: nowrap; }
+  .hx-tag.gold { background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--gold); }
+  .hx-tag.silver { background: color-mix(in srgb, var(--text-muted) 22%, transparent); }
+  .hx-tag.muted { color: var(--text-muted); }
+  .hx-rec { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hx-games, .hx-moves, .hx-pens { list-style: none; margin: 0; padding: 0 14px 10px; }
+  .hx-games li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .hx-stage { color: var(--text-muted); font-size: 12px; min-width: 70px; }
+  .hx-score { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 30px; }
+  .hx-opp { flex: 1; min-width: 0; }
+  .hx-so { font-size: 11.5px; color: var(--text-muted); }
+  .hx-money { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
+  .hx-money div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .hx-money div:first-child { border-top: 0; }
+  .hx-money span { color: var(--text-muted); }
+  .hx-money strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hx-money .pos { color: var(--accent); } .hx-money .neg { color: var(--red); }
+  .hx-money .tot span { color: var(--text); font-weight: 700; }
+  .hx-move { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .hx-mname { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; display: flex; flex-direction: column; }
+  .hx-mname small { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+  .hx-mamt { font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hx-move.buy .hx-mamt { color: var(--text); } .hx-move.sell .hx-mamt { color: var(--accent); }
+  .hx-pens { padding: 0; } .hx-pens li { font-size: 13.5px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .hx-pens li:first-child { border-top: 0; }
   .st-foot { font-size: 12.5px; color: var(--text-muted); margin: 10px 0 0; line-height: 1.5; }
   table.h2h { border-collapse: separate; border-spacing: 4px; }
   table.h2h th { font-size: 12.5px; color: var(--text-muted); font-weight: 700; padding: 4px 6px; white-space: nowrap; }
@@ -807,7 +878,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-16.3";
+  const APP_BUILD = "2026-12-19.1";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -1772,7 +1843,114 @@
         </div>
       </div>
       ${shootoutHtml(m, jornadaId, pickAction, isKnockout)}
+      ${!m.played && jj && m.homeId && m.awayId ? matchOddsHtml(m, jj, isKnockout) : ""}
     `;
+  }
+
+  /* ============================== momios (diversión) ============================== */
+  // Partidos jugados de la temporada hasta esta Jornada (todas las fases), con peso:
+  // las Jornadas recientes pesan más (0.8 por cada Jornada de distancia).
+  function seasonGames(uptoNumber) {
+    const out = [];
+    state.jornadas.forEach(j => {
+      if (j.jornada_number > uptoNumber) return;
+      const w = Math.pow(0.8, uptoNumber - j.jornada_number);
+      const pf = j.playoff;
+      const ko = pf ? (pf.repechaje || []).map(m => [m, "Repechaje"]).concat((pf.semis || []).map(m => [m, "Semifinal"]), pf.final ? [[pf.final, "Final"]] : []) : [];
+      (j.matches || []).map(m => [m, "Fecha " + m.round]).concat(ko).forEach(([m, stage]) => {
+        if (m && m.played && m.homeGoals != null && m.awayGoals != null && m.homeId && m.awayId) out.push({ m, w, j, stage });
+      });
+    });
+    return out;
+  }
+  function poissonPmf(l, max) {
+    const p = [Math.exp(-l)];
+    for (let k = 1; k <= max; k++) p.push(p[k - 1] * l / k);
+    return p;
+  }
+  // Probabilidades con un modelo de Poisson: ataque y defensa de cada quien (goles a favor
+  // y en contra por partido, jalados hacia el promedio cuando hay pocos partidos) y el
+  // historial directo entre los dos.
+  function matchOdds(m, jornada) {
+    const games = seasonGames(jornada.jornada_number);
+    if (games.length < 3) return null;
+    const st = {}; let G = 0, N = 0;
+    const S = id => st[id] || (st[id] = { gf: 0, gc: 0, n: 0 });
+    games.forEach(({ m: g, w }) => {
+      [[g.homeId, g.homeGoals, g.awayGoals], [g.awayId, g.awayGoals, g.homeGoals]].forEach(([id, f, a]) => {
+        const s = S(id); s.gf += w * f; s.gc += w * a; s.n += w; G += w * f; N += w;
+      });
+    });
+    const mu = N ? Math.max(0.3, G / N) : 1.5, K = 3;
+    const att = id => (S(id).gf + K * mu) / (S(id).n + K) / mu;
+    const def = id => (S(id).gc + K * mu) / (S(id).n + K) / mu;
+    let lh = mu * att(m.homeId) * def(m.awayId), la = mu * att(m.awayId) * def(m.homeId);
+    let hf = 0, ha = 0, hn = 0;
+    games.forEach(({ m: g, w }) => {
+      if (g.homeId === m.homeId && g.awayId === m.awayId) { hf += w * g.homeGoals; ha += w * g.awayGoals; hn += w; }
+      else if (g.homeId === m.awayId && g.awayId === m.homeId) { hf += w * g.awayGoals; ha += w * g.homeGoals; hn += w; }
+    });
+    const KH = 4;
+    lh = (lh * KH + hf) / (KH + hn); la = (la * KH + ha) / (KH + hn);
+    const MAX = 12, ph = poissonPmf(lh, MAX), pa = poissonPmf(la, MAX);
+    let pH = 0, pD = 0, pA = 0;
+    for (let x = 0; x <= MAX; x++) for (let y = 0; y <= MAX; y++) {
+      const p = ph[x] * pa[y];
+      if (x > y) pH += p; else if (x < y) pA += p; else pD += p;
+    }
+    const t = pH + pD + pA;
+    return { pH: pH / t, pD: pD / t, pA: pA / t };
+  }
+  // Momio americano, como en las casas de apuestas (con su margen de 5%).
+  // − = favorito: apuestas esa cantidad para ganar 100. + = ganas esa cantidad apostando 100.
+  function americanOdds(p) {
+    p = Math.min(0.97, Math.max(0.02, p));
+    const dec = 1 / (p * 1.05);
+    if (dec <= 1.01) return "−9900";
+    const r5 = v => Math.max(5, Math.round(v / 5) * 5);
+    return dec >= 2 ? "+" + r5((dec - 1) * 100) : "−" + r5(100 / (dec - 1));
+  }
+  // Historial entre dos players en toda la temporada, visto desde `a`.
+  function h2hSummary(a, b) {
+    const list = seasonGames(Infinity).filter(({ m }) => (m.homeId === a && m.awayId === b) || (m.homeId === b && m.awayId === a))
+      .map(({ m }) => { const f = m.homeId === a ? m.homeGoals : m.awayGoals, g = m.homeId === a ? m.awayGoals : m.homeGoals; return f > g ? "G" : f < g ? "P" : "E"; });
+    return { w: list.filter(x => x === "G").length, d: list.filter(x => x === "E").length, l: list.filter(x => x === "P").length, last: list.slice(-5).reverse() };
+  }
+  function formChipsHtml(list) {
+    return list.map(r => `<span class="form-chip ${r === "G" ? "w" : r === "P" ? "l" : "d"}" title="${r === "G" ? "Ganó" : r === "P" ? "Perdió" : "Empate"}">${r}</span>`).join("");
+  }
+  function matchOddsHtml(m, jornada, isKnockout) {
+    const o = matchOdds(m, jornada);
+    if (!o) return "";
+    const hn = escapeHtml(playerName(m.homeId)), an = escapeHtml(playerName(m.awayId));
+    let opts;
+    if (isKnockout) {
+      // En Liguilla no hay empate: se va a tiempos extras/penales; se reparte según quién es mejor.
+      const share = o.pH + o.pA > 0 ? o.pH / (o.pH + o.pA) : 0.5;
+      const pH = o.pH + o.pD * share;
+      opts = [["Pasa " + hn, pH], ["Pasa " + an, 1 - pH]];
+    } else {
+      opts = [[hn, o.pH], ["Empate", o.pD], [an, o.pA]];
+    }
+    const best = Math.max(...opts.map(x => x[1]));
+    const h = h2hSummary(m.homeId, m.awayId);
+    const games = h.w + h.d + h.l;
+    const hist = games
+      ? `<span>Historial de ${hn}: <strong>${h.w}-${h.d}-${h.l}</strong></span><span class="form-chips" title="Últimos partidos entre ellos (del más reciente al más viejo), vistos desde ${hn}">${formChipsHtml(h.last)}</span>`
+      : `<span>Primera vez que se enfrentan esta temporada</span>`;
+    return `
+      <div class="odds-box">
+        <div class="odds-h2h">${hist}</div>
+        <div class="odds-row ${opts.length === 2 ? "two" : ""}">
+          ${opts.map(([lbl, p]) => `<div class="odd ${p === best ? "fav" : ""}" title="Probabilidad: ${Math.round(p * 100)}%">
+            <span class="o-lbl">${lbl}</span><span class="o-val">${americanOdds(p)}</span><span class="o-pct">${Math.round(p * 100)}%</span>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  }
+  function oddsNoteHtml(j, list) {
+    if (!list.some(m => m && !m.played && m.homeId && m.awayId) || !matchOdds(list.find(m => m && !m.played && m.homeId && m.awayId), j)) return "";
+    return `<p class="qual-note odds-note">🎲 Momios de diversión: salen de los goles a favor y en contra de cada quien en la temporada (pesan más las Jornadas recientes) y de su historial directo. <strong>−150</strong> = favorito: apuestas 150 para ganar 100. <strong>+200</strong> = apostando 100 ganas 200.</p>`;
   }
 
   function standingsTableHtml(standings, qualifyCount) {
@@ -1881,6 +2059,7 @@
             ${rounds[rk].map(m => matchCardHtml(m, j.id, false)).join("")}
           </div>
         `).join("")}
+        ${oddsNoteHtml(j, j.matches)}
       </div>
       <div class="section">
         <div class="section-head"><h2>Tabla de posiciones</h2></div>
@@ -1930,6 +2109,7 @@
     } else if (pf.semis.length === 2) {
       html += `<p class="qual-note">La Final se arma cuando terminen las Semifinales.</p>`;
     }
+    html += oddsNoteHtml(j, (pf.repechaje || []).concat(pf.semis || [], pf.final ? [pf.final] : []));
     if (pf.championId) {
       html += `<div class="champion-banner">
         <span class="trophy">🏆</span>
@@ -4902,6 +5082,181 @@
       </div>`;
   }
   // Equipos: pestañas por player y, dentro, Alineación y Plantilla. Los admins además ven 🔑 Cuentas.
+  /* ============================== Equipos: Historia ============================== */
+  // En qué ventana del Mercado cae un movimiento: "Draft inicial" o "Rumbo a la Jx"
+  // (de un cierre del Mercado al siguiente). Lo que pasa después del último cierre con fecha
+  // queda en "Mercado actual".
+  function marketWindowOf(iso, isInitial) {
+    if (isInitial) return { key: "initial", label: "Draft inicial", order: -1 };
+    const t = Date.parse(iso || "");
+    let lastDated = -1;
+    for (let i = 0; i < state.jornadas.length; i++) {
+      const j = state.jornadas[i];
+      if (j.jornada_number < 1) continue;
+      const close = marketCloseAt(j.playDate, j.id);
+      if (!close) continue;
+      lastDated = i;
+      if (t <= close.getTime()) return { key: j.id, label: "Rumbo a la " + j.label, order: j.jornada_number };
+    }
+    // Después del último cierre con fecha: rumbo a la Jornada que sigue.
+    const nx = state.jornadas[lastDated + 1];
+    return nx ? { key: nx.id, label: "Rumbo a la " + nx.label, order: nx.jornada_number } : { key: "now", label: "Mercado actual", order: 999 };
+  }
+  function koStageOf(j, id) {
+    const pf = j.playoff;
+    if (!pf) return null;
+    if (pf.championId === id) return { txt: "🏆 Campeón", cls: "gold" };
+    if (pf.final && (pf.final.homeId === id || pf.final.awayId === id)) return { txt: "🥈 Subcampeón", cls: "silver" };
+    if ((pf.semis || []).some(m => m.homeId === id || m.awayId === id)) return { txt: "Semifinal", cls: "" };
+    if ((pf.repechaje || []).some(m => m.homeId === id || m.awayId === id)) return { txt: "Repechaje", cls: "" };
+    return groupStageDone(j) ? { txt: "No clasificó", cls: "muted" } : null;
+  }
+  // Gráfica de la posición en la Tabla General después de cada Jornada (1 arriba).
+  function rankChartHtml(labels, ranks, n) {
+    if (labels.length < 2) return "";
+    const W = 320, H = 132, L = 26, R = 14, T = 14, B = 24;
+    const x = i => L + (labels.length === 1 ? 0 : i * (W - L - R) / (labels.length - 1));
+    const y = r => T + (n <= 1 ? 0 : (r - 1) * (H - T - B) / (n - 1));
+    const pts = ranks.map((r, i) => [x(i), y(r)]);
+    const grid = Array.from({ length: n }, (_, i) => i + 1).map(r =>
+      `<line x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}" class="rc-grid"/><text x="${L - 8}" y="${y(r) + 4}" class="rc-axis" text-anchor="end">${r}°</text>`).join("");
+    const xl = labels.map((l, i) => `<text x="${x(i)}" y="${H - 6}" class="rc-axis" text-anchor="middle">${escapeHtml(l)}</text>`).join("");
+    const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const dots = pts.map((p, i) => `<g class="rc-pt"><circle cx="${p[0]}" cy="${p[1]}" r="12" class="rc-hit"><title>${escapeHtml(labels[i])}: ${ranks[i]}° lugar</title></circle><circle cx="${p[0]}" cy="${p[1]}" r="4.5" class="rc-dot"/></g>`).join("");
+    const last = pts[pts.length - 1];
+    return `<svg class="rank-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Posición en la Tabla General por Jornada: ${labels.map((l, i) => l + " " + ranks[i] + "°").join(", ")}">
+      ${grid}${xl}<path d="${path}" class="rc-line"/>${dots}
+      <text x="${Math.min(last[0], W - R)}" y="${last[1] - 10}" class="rc-last" text-anchor="end">${ranks[ranks.length - 1]}°</text>
+    </svg>`;
+  }
+  function teamHistoryHtml(p) {
+    const id = p.id;
+    const gt = generalTable();
+    const me = gt.rows.find(r => r.playerId === id);
+    const nPlayers = state.players.length;
+    // Partidos de este equipo, en orden.
+    const games = seasonGames(Infinity).filter(({ m }) => m.homeId === id || m.awayId === id).map(({ m, j, stage }) => {
+      const home = m.homeId === id, f = home ? m.homeGoals : m.awayGoals, a = home ? m.awayGoals : m.homeGoals;
+      const so = f === a && m.shootoutWinnerId ? (m.shootoutWinnerId === id ? "ganó en penales" : "perdió en penales") : "";
+      return { j, stage, f, a, opp: home ? m.awayId : m.homeId, res: f > a ? "G" : f < a ? "P" : "E", so };
+    });
+    const W = games.filter(g => g.res === "G").length, D = games.filter(g => g.res === "E").length, Lp = games.filter(g => g.res === "P").length;
+    const GF = games.reduce((s, g) => s + g.f, 0), GC = games.reduce((s, g) => s + g.a, 0);
+    let titles = 0, subs = 0;
+    state.jornadas.forEach(j => { const k = koStageOf(j, id); if (k && k.cls === "gold") titles++; if (k && k.cls === "silver") subs++; });
+
+    // Resumen
+    const summary = `
+      <div class="team-stats hx-stats">
+        <div class="stat-card card"><span class="lbl">General</span><span class="lbl-sub">${me ? me.total + " pts" : "–"}</span><span class="val">${me && gt.labels.length ? me.rank + "°" : "–"}</span></div>
+        <div class="stat-card card"><span class="lbl">Récord</span><span class="lbl-sub">G-E-P</span><span class="val">${W}-${D}-${Lp}</span></div>
+        <div class="stat-card card"><span class="lbl">Títulos</span><span class="lbl-sub">de Jornada${subs ? " · " + subs + " 🥈" : ""}</span><span class="val">${titles ? "🏆 " + titles : "0"}</span></div>
+      </div>
+      ${games.length ? `<p class="hx-form">Últimos partidos: <span class="form-chips">${formChipsHtml(games.slice(-5).reverse().map(g => g.res))}</span><span class="hx-goals">Goles ${GF} a favor · ${GC} en contra</span></p>` : ""}`;
+
+    // Posición Jornada tras Jornada
+    const ranks = gt.labels.map(l => gt.snapshots[l].rank[id]);
+    const chart = rankChartHtml(gt.labels, ranks, nPlayers);
+
+    // Jornada por Jornada
+    const jRows = state.jornadas.filter(j => j.matches.some(m => m.played)).map(j => {
+      const mine = games.filter(g => g.j === j);
+      const attended = j.activeIds.includes(id);
+      const st = attended && j.matches.some(m => m.played) ? computeStandings(j).find(s => s.playerId === id) : null;
+      const ko = attended ? koStageOf(j, id) : null;
+      const pts = me && me.perJ[j.label] != null ? me.perJ[j.label] : null;
+      const pen = me && me.penJ[j.label] ? me.penJ[j.label] : 0;
+      const after = gt.snapshots[j.label] ? gt.snapshots[j.label].rank[id] : null;
+      const rec = mine.length ? `${mine.filter(g => g.res === "G").length}-${mine.filter(g => g.res === "E").length}-${mine.filter(g => g.res === "P").length}` : "";
+      const list = mine.map(g => `<li><span class="hx-stage">${escapeHtml(g.stage)}</span><span class="form-chip ${g.res === "G" ? "w" : g.res === "P" ? "l" : "d"}">${g.res}</span>
+        <span class="hx-score">${g.f}-${g.a}</span><span class="hx-opp">vs ${escapeHtml(playerName(g.opp))}</span>${g.so ? `<span class="hx-so">${g.so}</span>` : ""}</li>`).join("");
+      return `<details class="hx-j card">
+        <summary>
+          <span class="hx-jl">${escapeHtml(j.label)}</span>
+          <span class="hx-jmid">${!attended ? `<span class="hx-tag muted">No asistió</span>` : `${st ? `<span class="hx-tag">${st.rank}° en grupos</span>` : ""}${ko ? `<span class="hx-tag ${ko.cls}">${ko.txt}</span>` : ""}`}${rec ? `<span class="hx-rec">${rec}</span>` : ""}</span>
+          <span class="hx-jr">${pts != null ? `<span><strong>+${pts}</strong> pts${pen ? ` <span class="hx-pen">(−${pen})</span>` : ""}</span>` : ""}${after ? `<span class="hx-after">${after}° general</span>` : ""}</span>
+        </summary>
+        ${list ? `<ul class="hx-games">${list}</ul>` : `<p class="empty-note">Sin partidos.</p>`}
+      </details>`;
+    }).reverse().join("");
+
+    // Dinero
+    const fin = teamFinances()[id];
+    const mine = (state.purchases || []).filter(pu => pu.player_id === id);
+    const squadValue = mine.filter(pu => !pu.sold_at).reduce((s, pu) => s + pu.price, 0);
+    const money = `
+      <div class="hx-money">
+        <div><span>Presupuesto inicial</span><strong>${fcFormatted(INITIAL_BUDGET)}</strong></div>
+        <div><span>FIFA Coins ganados en Jornadas</span><strong class="pos">+${fcFormatted(fin.earned)}</strong></div>
+        <div><span>Gastado en compras</span><strong class="neg">−${fcFormatted(fin.spent)}</strong></div>
+        <div><span>Recuperado en ventas</span><strong class="pos">+${fcFormatted(fin.refunded)}</strong></div>
+        <div class="tot"><span>Saldo</span><strong>${fcFormatted(fin.balance)}</strong></div>
+        <div class="tot"><span>Valor de su plantilla (${fin.count} jugadores)</span><strong>${fcFormatted(squadValue)}</strong></div>
+      </div>`;
+
+    // Movimientos por ventana del Mercado
+    const buckets = {};
+    const add = (w, item) => { (buckets[w.key] = buckets[w.key] || { w, items: [] }).items.push(item); };
+    mine.forEach(pu => {
+      add(marketWindowOf(pu.created_at, pu.draft === "initial"), { at: pu.created_at, kind: "buy", pu });
+      if (pu.sold_at) add(marketWindowOf(pu.sold_at, false), { at: pu.sold_at, kind: "sell", pu });
+    });
+    const moveRow = it => `<li class="hx-move ${it.kind}">
+        ${playerPhotoHtml(it.pu.card_id, 30)}
+        <span class="hx-mname">${escapeHtml(it.pu.card_name)}<small>${escapeHtml(it.pu.pos || "")} · ${it.pu.rat}</small></span>
+        <span class="hx-mamt">${it.kind === "buy" ? "Compró · " + fcFormatted(it.pu.price) : "Vendió · +" + fcFormatted(Number(it.pu.sale_amount) || 0)}</span>
+      </li>`;
+    const moves = Object.values(buckets).sort((a, b) => b.w.order - a.w.order).map((b, bi) => {
+      const items = b.items.sort((x, y) => (y.at || "").localeCompare(x.at || ""));
+      const nb = items.filter(i => i.kind === "buy").length, ns = items.filter(i => i.kind === "sell").length;
+      return `<details class="hx-j card" ${bi === 0 ? "open" : ""}>
+        <summary><span class="hx-jl">${escapeHtml(b.w.label)}</span><span class="hx-jmid">${nb ? `<span class="hx-tag">${nb} ${nb === 1 ? "compra" : "compras"}</span>` : ""}${ns ? `<span class="hx-tag">${ns} ${ns === 1 ? "venta" : "ventas"}</span>` : ""}</span></summary>
+        <ul class="hx-moves">${items.map(moveRow).join("")}</ul>
+      </details>`;
+    }).join("");
+
+    // Datos curiosos
+    const facts = [];
+    const priciest = mine.slice().sort((a, b) => b.price - a.price)[0];
+    if (priciest) facts.push(["💸", "Compra más cara", `${escapeHtml(priciest.card_name)} · ${fcFormatted(priciest.price)}`]);
+    const veteran = mine.filter(pu => !pu.sold_at).sort((a, b) => (a.created_at || "").localeCompare(b.created_at || ""))[0];
+    if (veteran) facts.push(["🧓", "El que más tiempo lleva", `${escapeHtml(veteran.card_name)} · desde ${formatTxDate(veteran.created_at).replace(/,? \d{1,2}:\d{2}.*$/, "")}`]);
+    const quick = mine.filter(pu => pu.sold_at).map(pu => ({ pu, d: Date.parse(pu.sold_at) - Date.parse(pu.created_at) })).sort((a, b) => a.d - b.d)[0];
+    if (quick) { const days = Math.max(0, Math.round(quick.d / 86400000)); facts.push(["⚡", "El que menos le duró", `${escapeHtml(quick.pu.card_name)} · ${days === 0 ? "menos de un día" : days === 1 ? "1 día" : days + " días"}`]); }
+    const big = games.filter(g => g.res === "G").sort((a, b) => (b.f - b.a) - (a.f - a.a) || b.f - a.f)[0];
+    if (big) facts.push(["🔥", "Mejor victoria", `${big.f}-${big.a} vs ${escapeHtml(playerName(big.opp))} · ${escapeHtml(big.j.label)}`]);
+    const worst = games.filter(g => g.res === "P").sort((a, b) => (b.a - b.f) - (a.a - a.f) || b.a - a.a)[0];
+    if (worst) facts.push(["🥶", "Peor derrota", `${worst.f}-${worst.a} vs ${escapeHtml(playerName(worst.opp))} · ${escapeHtml(worst.j.label)}`]);
+    if (games.length) {
+      const lastRes = games[games.length - 1].res; let n = 0;
+      for (let i = games.length - 1; i >= 0 && games[i].res === lastRes; i--) n++;
+      if (n >= 2) facts.push([lastRes === "G" ? "📈" : lastRes === "P" ? "📉" : "➖", "Racha actual", n + " " + (lastRes === "G" ? "victorias" : lastRes === "P" ? "derrotas" : "empates") + " seguidas"]);
+    }
+    const vs = {};
+    games.forEach(g => { const v = vs[g.opp] = vs[g.opp] || { w: 0, d: 0, l: 0 }; if (g.res === "G") v.w++; else if (g.res === "P") v.l++; else v.d++; });
+    const vsList = Object.entries(vs).filter(([, v]) => v.w + v.d + v.l >= 2);
+    const fav = vsList.slice().sort((a, b) => (b[1].w - b[1].l) - (a[1].w - a[1].l))[0];
+    const bestia = vsList.slice().sort((a, b) => (b[1].l - b[1].w) - (a[1].l - a[1].w))[0];
+    if (fav && fav[1].w > fav[1].l) facts.push(["😎", "Su cliente", `${escapeHtml(playerName(fav[0]))} · ${fav[1].w}-${fav[1].d}-${fav[1].l}`]);
+    if (bestia && bestia[1].l > bestia[1].w) facts.push(["😈", "Su bestia negra", `${escapeHtml(playerName(bestia[0]))} · ${bestia[1].w}-${bestia[1].d}-${bestia[1].l}`]);
+    const pens = penaltyFaults().active.filter(f => f.playerId === id);
+    const factsHtml = facts.length ? `<div class="hx-facts">${facts.map(([ic, l, v]) => `<div class="hx-fact card"><span class="ic">${ic}</span><span class="l">${l}</span><span class="v">${v}</span></div>`).join("")}</div>` : "";
+    const pensHtml = pens.length ? `<ul class="hx-pens">${pens.map(f => `<li>${PEN_KINDS[f.kind].icon} <strong>${escapeHtml(f.jornada.label)}</strong> · ${escapeHtml(PEN_KINDS[f.kind].label)} (${f.n}ª): ${escapeHtml(sanctionText(f.sanction, f.jornada))}</li>`).join("")}</ul>` : `<p class="empty-note">Sin penalizaciones. 👏</p>`;
+
+    return `
+      ${summary}
+      ${chart ? `<h3 class="hx-h">Posición en la Tabla General</h3><div class="card hx-chart">${chart}</div>` : ""}
+      ${factsHtml ? `<h3 class="hx-h">Datos curiosos</h3>${factsHtml}` : ""}
+      <h3 class="hx-h">Jornada por Jornada</h3>
+      ${jRows || `<div class="card empty-note">Todavía no ha jugado.</div>`}
+      <h3 class="hx-h">Su dinero</h3>
+      ${money}
+      <h3 class="hx-h">Movimientos en el Mercado</h3>
+      ${moves || `<div class="card empty-note">Todavía no ha comprado jugadores.</div>`}
+      <h3 class="hx-h">Penalizaciones</h3>
+      ${pensHtml}`;
+  }
+
   function renderTeamsModule() {
     loadMarket(); // para las fotos de los jugadores
     // Por default se abre el equipo propio (si la sesión está ligada a un player).
@@ -4916,10 +5271,11 @@
     if (teamsTab === "cuentas") return { tabs, body: renderAccounts() };
     const p = state.players.find(x => x.id === teamsTab);
     if (!p) return { tabs, body: `<div class="empty-state">No hay players.</div>` };
-    const views = [["alineacion", "Alineación"], ["plantilla", "Plantilla"]];
+    const views = [["alineacion", "Alineación"], ["plantilla", "Plantilla"], ["historia", "Historia"]];
     const head = `<div class="section-head team-head"><div class="team-title">${teamLogoHtml(teamsTab, 64)}<h2>${escapeHtml(p.name)}${p.team_name ? `<span class="team-sub">${escapeHtml(p.team_name)}</span>` : ""}</h2></div></div>
         <div class="seg" role="tablist">${views.map(([id, label]) => `<button class="seg-btn ${teamView === id ? "on" : ""}" role="tab" aria-selected="${teamView === id}" data-action="set-team-view" data-view="${id}">${label}</button>`).join("")}</div>`;
     if (teamView === "alineacion") return { tabs, body: `<div class="section">${head}${lineupViewHtml(p)}</div>` };
+    if (teamView === "historia") return { tabs, body: `<div class="section">${head}${teamHistoryHtml(p)}</div>` };
     const fin = teamFinances();
     const f = fin[teamsTab];
     // Siempre de mayor a menor valor (empate: mayor RAT).
