@@ -413,19 +413,16 @@
   .wdl-bar .w { background: var(--accent); } .wdl-bar .d { background: var(--text-muted); } .wdl-bar .l { background: var(--red); }
   .wdl-txt { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; white-space: nowrap; }
   /* Momios bajo cada partido por jugar */
-  .odds-box { margin: -2px 0 12px; padding: 8px 10px 10px; border: 1px dashed var(--line); border-radius: 11px; background: var(--bg-2); }
-  .odds-h2h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 7px; }
-  .odds-h2h strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .odds-box { margin: -2px 0 12px; padding: 6px 8px; border: 1px dashed var(--line); border-radius: 11px; background: var(--bg-2); }
   .odds-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .odds-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .odd { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
-  .odd .o-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .odd .o-val { font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .odd .o-pct { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .odd { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 4px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+  .odd .o-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odd .o-val { font-family: var(--font-display); font-weight: 800; font-size: 16px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .odd .o-pct { font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .odd.fav { border-color: var(--accent); }
   .odd.fav .o-val { color: var(--accent); }
   .odds-note { margin-top: 4px; }
-  .form-chips { display: inline-flex; gap: 3px; vertical-align: middle; }
   .form-chip { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: #fff; }
   .form-chip.w { background: var(--accent-strong); } .form-chip.d { background: #6b7d74; } .form-chip.l { background: var(--red); }
   /* Equipos → Historia */
@@ -882,7 +879,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-20.2";
+  const APP_BUILD = "2026-12-20.3";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -1914,15 +1911,6 @@
     const r5 = v => Math.max(5, Math.round(v / 5) * 5);
     return dec >= 2 ? "+" + r5((dec - 1) * 100) : "−" + r5(100 / (dec - 1));
   }
-  // Historial entre dos players en toda la temporada, visto desde `a`.
-  function h2hSummary(a, b) {
-    const list = seasonGames(Infinity).filter(({ m }) => (m.homeId === a && m.awayId === b) || (m.homeId === b && m.awayId === a))
-      .map(({ m }) => { const f = m.homeId === a ? m.homeGoals : m.awayGoals, g = m.homeId === a ? m.awayGoals : m.homeGoals; return f > g ? "G" : f < g ? "P" : "E"; });
-    return { w: list.filter(x => x === "G").length, d: list.filter(x => x === "E").length, l: list.filter(x => x === "P").length, last: list.slice(-5).reverse() };
-  }
-  function formChipsHtml(list) {
-    return list.map(r => `<span class="form-chip ${r === "G" ? "w" : r === "P" ? "l" : "d"}" title="${r === "G" ? "Ganó" : r === "P" ? "Perdió" : "Empate"}">${r}</span>`).join("");
-  }
   function matchOddsHtml(m, jornada, isKnockout) {
     const o = matchOdds(m, jornada);
     if (!o) return "";
@@ -1937,14 +1925,8 @@
       opts = [[hn, o.pH], ["Empate", o.pD], [an, o.pA]];
     }
     const best = Math.max(...opts.map(x => x[1]));
-    const h = h2hSummary(m.homeId, m.awayId);
-    const games = h.w + h.d + h.l;
-    const hist = games
-      ? `<span>Historial de ${hn}: <strong>${h.w}-${h.d}-${h.l}</strong></span><span class="form-chips" title="Últimos partidos entre ellos (del más reciente al más viejo), vistos desde ${hn}">${formChipsHtml(h.last)}</span>`
-      : `<span>Primera vez que se enfrentan esta temporada</span>`;
     return `
       <div class="odds-box">
-        <div class="odds-h2h">${hist}</div>
         <div class="odds-row ${opts.length === 2 ? "two" : ""}">
           ${opts.map(([lbl, p]) => `<div class="odd ${p === best ? "fav" : ""}" title="Probabilidad: ${Math.round(p * 100)}%">
             <span class="o-lbl">${lbl}</span><span class="o-val">${americanOdds(p)}</span><span class="o-pct">${Math.round(p * 100)}%</span>
@@ -1954,7 +1936,7 @@
   }
   function oddsNoteHtml(j, list) {
     if (!list.some(m => m && !m.played && m.homeId && m.awayId) || !matchOdds(list.find(m => m && !m.played && m.homeId && m.awayId), j)) return "";
-    return `<p class="qual-note odds-note">🎲 Momios de diversión: salen de los goles a favor y en contra de cada quien en la temporada (pesan más las Jornadas recientes) y de su historial directo. <strong>−150</strong> = favorito: apuestas 150 para ganar 100. <strong>+200</strong> = apostando 100 ganas 200.</p>`;
+    return `<p class="qual-note odds-note">🎲 Momios de diversión: salen de los goles a favor y en contra de cada quien en la temporada (pesan más las Jornadas recientes) y de cómo les ha ido entre ellos. <strong>−150</strong> = favorito: apuestas 150 para ganar 100. <strong>+200</strong> = apostando 100 ganas 200.</p>`;
   }
 
   function standingsTableHtml(standings, qualifyCount) {
