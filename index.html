@@ -878,7 +878,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-20.5";
+  const APP_BUILD = "2026-12-20.6";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -5207,13 +5207,26 @@
     if (big) facts.push(["🔥", "Mejor victoria", `${big.f}-${big.a} vs ${escapeHtml(playerName(big.opp))} · ${escapeHtml(big.j.label)}`]);
     const worst = games.filter(g => g.res === "P").sort((a, b) => (b.a - b.f) - (a.a - a.f) || b.a - a.a)[0];
     if (worst) facts.push(["🥶", "Peor derrota", `${worst.f}-${worst.a} vs ${escapeHtml(playerName(worst.opp))} · ${escapeHtml(worst.j.label)}`]);
+    // Su hijazo / su némesis (mínimo 2 partidos contra ese rival). Desempate: más victorias
+    // (o derrotas), luego diferencia de goles, luego más partidos; si siguen iguales, salen los dos.
     const vs = {};
-    games.forEach(g => { const v = vs[g.opp] = vs[g.opp] || { w: 0, d: 0, l: 0 }; if (g.res === "G") v.w++; else if (g.res === "P") v.l++; else v.d++; });
-    const vsList = Object.entries(vs).filter(([, v]) => v.w + v.d + v.l >= 2);
-    const fav = vsList.slice().sort((a, b) => (b[1].w - b[1].l) - (a[1].w - a[1].l))[0];
-    const bestia = vsList.slice().sort((a, b) => (b[1].l - b[1].w) - (a[1].l - a[1].w))[0];
-    if (fav && fav[1].w > fav[1].l) facts.push(["👶", "Su hijazo", `${escapeHtml(playerName(fav[0]))} · ${fav[1].w}-${fav[1].d}-${fav[1].l}`]);
-    if (bestia && bestia[1].l > bestia[1].w) facts.push(["👿", "Su némesis", `${escapeHtml(playerName(bestia[0]))} · ${bestia[1].w}-${bestia[1].d}-${bestia[1].l}`]);
+    games.forEach(g => {
+      const v = vs[g.opp] = vs[g.opp] || { w: 0, d: 0, l: 0, gd: 0, n: 0 };
+      if (g.res === "G") v.w++; else if (g.res === "P") v.l++; else v.d++;
+      v.gd += g.f - g.a; v.n++;
+    });
+    const vsList = Object.entries(vs).filter(([, v]) => v.n >= 2);
+    const pickTop = (keyFn) => {
+      const sorted = vsList.slice().sort((a, b) => { const ka = keyFn(a[1]), kb = keyFn(b[1]); for (let i = 0; i < ka.length; i++) if (kb[i] !== ka[i]) return kb[i] - ka[i]; return 0; });
+      if (!sorted.length) return [];
+      const k0 = keyFn(sorted[0][1]).join("|");
+      return sorted.filter(x => keyFn(x[1]).join("|") === k0);
+    };
+    const vsTxt = list => list.map(([oid, v]) => `${escapeHtml(playerName(oid))} · ${v.w}-${v.d}-${v.l}`).join(" y ");
+    const fav = pickTop(v => [v.w - v.l, v.w, v.gd, v.n]);
+    const nem = pickTop(v => [v.l - v.w, v.l, -v.gd, v.n]);
+    if (fav.length && fav[0][1].w > fav[0][1].l) facts.push(["👶", "Su hijazo", vsTxt(fav)]);
+    if (nem.length && nem[0][1].l > nem[0][1].w) facts.push(["👿", "Su némesis", vsTxt(nem)]);
     const pens = penaltyFaults().active.filter(f => f.playerId === id);
     const factsHtml = facts.length ? `<div class="hx-facts">${facts.map(([ic, l, v]) => `<div class="hx-fact card"><span class="ic">${ic}</span><span class="l">${l}</span><span class="v">${v}</span></div>`).join("")}</div>` : "";
     const pensHtml = pens.length ? `<ul class="hx-pens">${pens.map(f => `<li>${PEN_KINDS[f.kind].icon} <strong>${escapeHtml(f.jornada.label)}</strong> · ${escapeHtml(PEN_KINDS[f.kind].label)} (${f.n}ª): ${escapeHtml(sanctionText(f.sanction, f.jornada))}</li>`).join("")}</ul>` : `<p class="empty-note">Sin penalizaciones. 👏</p>`;
