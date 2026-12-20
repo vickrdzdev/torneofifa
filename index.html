@@ -878,7 +878,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-20.4";
+  const APP_BUILD = "2026-12-20.5";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -5207,11 +5207,6 @@
     if (big) facts.push(["🔥", "Mejor victoria", `${big.f}-${big.a} vs ${escapeHtml(playerName(big.opp))} · ${escapeHtml(big.j.label)}`]);
     const worst = games.filter(g => g.res === "P").sort((a, b) => (b.a - b.f) - (a.a - a.f) || b.a - a.a)[0];
     if (worst) facts.push(["🥶", "Peor derrota", `${worst.f}-${worst.a} vs ${escapeHtml(playerName(worst.opp))} · ${escapeHtml(worst.j.label)}`]);
-    if (games.length) {
-      const lastRes = games[games.length - 1].res; let n = 0;
-      for (let i = games.length - 1; i >= 0 && games[i].res === lastRes; i--) n++;
-      if (n >= 2) facts.push([lastRes === "G" ? "📈" : lastRes === "P" ? "📉" : "➖", "Racha actual", n + " " + (lastRes === "G" ? "victorias" : lastRes === "P" ? "derrotas" : "empates") + " seguidas"]);
-    }
     const vs = {};
     games.forEach(g => { const v = vs[g.opp] = vs[g.opp] || { w: 0, d: 0, l: 0 }; if (g.res === "G") v.w++; else if (g.res === "P") v.l++; else v.d++; });
     const vsList = Object.entries(vs).filter(([, v]) => v.w + v.d + v.l >= 2);
