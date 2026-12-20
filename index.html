@@ -422,7 +422,6 @@
   .odd .o-pct { font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .odd.fav { border-color: var(--accent); }
   .odd.fav .o-val { color: var(--accent); }
-  .odds-note { margin-top: 4px; }
   .form-chip { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: #fff; }
   .form-chip.w { background: var(--accent-strong); } .form-chip.d { background: #6b7d74; } .form-chip.l { background: var(--red); }
   /* Equipos → Historia */
@@ -879,7 +878,7 @@
   let startModulePicked = !!urlModule;
   let navOpen = false;
   // Versión de la app que se ve al final del menú (súbela en cada publicación para saber cuál tiene cada celular).
-  const APP_BUILD = "2026-12-20.3";
+  const APP_BUILD = "2026-12-20.4";
   let teamsTab = null;
   let teamView = "alineacion"; // pestaña dentro de Equipos: "alineacion" | "plantilla"
   let market = null;          // jugadores del mercado (market.json)
@@ -1934,10 +1933,7 @@
         </div>
       </div>`;
   }
-  function oddsNoteHtml(j, list) {
-    if (!list.some(m => m && !m.played && m.homeId && m.awayId) || !matchOdds(list.find(m => m && !m.played && m.homeId && m.awayId), j)) return "";
-    return `<p class="qual-note odds-note">🎲 Momios de diversión: salen de los goles a favor y en contra de cada quien en la temporada (pesan más las Jornadas recientes) y de cómo les ha ido entre ellos. <strong>−150</strong> = favorito: apuestas 150 para ganar 100. <strong>+200</strong> = apostando 100 ganas 200.</p>`;
-  }
+
 
   function standingsTableHtml(standings, qualifyCount) {
     const rows = standings.map(s => `
@@ -2045,7 +2041,6 @@
             ${rounds[rk].map(m => matchCardHtml(m, j.id, false)).join("")}
           </div>
         `).join("")}
-        ${oddsNoteHtml(j, j.matches)}
       </div>
       <div class="section">
         <div class="section-head"><h2>Tabla de posiciones</h2></div>
@@ -2095,7 +2090,6 @@
     } else if (pf.semis.length === 2) {
       html += `<p class="qual-note">La Final se arma cuando terminen las Semifinales.</p>`;
     }
-    html += oddsNoteHtml(j, (pf.repechaje || []).concat(pf.semis || [], pf.final ? [pf.final] : []));
     if (pf.championId) {
       html += `<div class="champion-banner">
         <span class="trophy">🏆</span>
